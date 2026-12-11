@@ -8,7 +8,7 @@
 <meta name="author" content="Mashalakh Mamedov">
 <meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D0F12">
+<meta name="theme-color" content="#101A23">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/fire-smoke-segmentation.html">
 
 <meta property="og:type" content="article">
@@ -42,8 +42,8 @@
       <span class="u-visually-hidden">Menu</span>
     </button>
     <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#about">About</a>
       <a href="index.html#work">Projects</a>
+      <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#contact">Contact</a>
@@ -75,7 +75,7 @@
     </section>
     <section class="blk">
       <div class="callout"><p class="lab">Headline result</p>
-        <p>Mean test F-measure <span class="mono">0.8507</span> for the network against <span class="mono">0.4421</span> for the classical baseline on identical data. Roughly double. Median network F-measure on test was <span class="mono">0.913</span>.</p></div>
+        <p>Mean test F-measure <span class="mono reading">0.8507</span> for the network against <span class="mono reading">0.4421</span> for the classical baseline on identical data. Roughly double. Median network F-measure on test was <span class="mono reading">0.913</span>.</p></div>
     </section>
     <section class="blk">
       <h2>What the project was given</h2>
@@ -132,7 +132,7 @@ lgraph  = replaceLayer(lgraph,<span class="k">&quot;classification&quot;</span>,
     <section class="blk">
       <h2>The finding I kept in the results</h2>
       <p>Chasing that NaN led somewhere more useful than the metric. The image behind it visibly contains fire but carries no annotations at all in the source JSON, so its reference mask is empty and both methods correctly score zero against it.</p>
-      <p>That single faulty ground truth is worth about <span class="mono">4.48 percentage points</span> of the test mean under an exclusion counterfactual. I kept it in the results and reported it as a data-quality finding rather than dropping the image.</p>
+      <p>That single faulty ground truth is worth about <span class="mono reading">4.48 percentage points</span> of the test mean under an exclusion counterfactual. I kept it in the results and reported it as a data-quality finding rather than dropping the image.</p>
     </section>
     <section class="blk">
       <figure class="hfig"><img src="assets/images/segmentation__faulty_ground_truth_image0003-1400.webp" srcset="assets/images/segmentation__faulty_ground_truth_image0003-640.webp 640w, assets/images/segmentation__faulty_ground_truth_image0003-960.webp 960w, assets/images/segmentation__faulty_ground_truth_image0003-1400.webp 1400w" sizes="(max-width: 1060px) 100vw, 1004px" width="1400" height="843" loading="lazy" decoding="async" alt="Test image showing visible fire beside its empty reference mask">
@@ -180,7 +180,7 @@ lgraph  = replaceLayer(lgraph,<span class="k">&quot;classification&quot;</span>,
     <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
     <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
   </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-04.</p>
+  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-11.</p>
 </footer>
 </div>
 

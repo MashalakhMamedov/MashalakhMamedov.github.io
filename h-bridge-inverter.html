@@ -8,7 +8,7 @@
 <meta name="author" content="Mashalakh Mamedov">
 <meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D0F12">
+<meta name="theme-color" content="#101A23">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/h-bridge-inverter.html">
 
 <meta property="og:type" content="article">
@@ -42,8 +42,8 @@
       <span class="u-visually-hidden">Menu</span>
     </button>
     <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#about">About</a>
       <a href="index.html#work">Projects</a>
+      <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#contact">Contact</a>
@@ -75,7 +75,7 @@
     </section>
     <section class="blk">
       <div class="callout"><p class="lab">Headline result</p>
-        <p><span class="mono">1.64 %</span> output voltage THD at full load and unity power factor, against a below-3 % requirement. All three steady-state power factors pass: <span class="mono">1.64 %</span> unity, <span class="mono">2.33 %</span> at 0.5 lagging, <span class="mono">1.22 %</span> at 0.5 leading.</p></div>
+        <p><span class="mono reading">1.64 %</span> output voltage THD at full load and unity power factor, against a below-3 % requirement. All three steady-state power factors pass: <span class="mono reading">1.64 %</span> unity, <span class="mono reading">2.33 %</span> at 0.5 lagging, <span class="mono reading">1.22 %</span> at 0.5 leading.</p></div>
     </section>
     <section class="blk">
       <h2>The problem</h2>
@@ -85,12 +85,12 @@
       <h2>What I did</h2>
       <p>Individual coursework, and I owned all of it: the analytical design, the Simulink implementation, the five validation cases, the FFT and THD analysis, semiconductor selection and the report.</p>
       <p>I derived the modulation index from m·Ea = √2 · 230, giving m ≈ 0.8132 on the 400 V bus, which keeps a real margin below the linear SPWM limit of 1. Unipolar modulation was chosen deliberately over bipolar: it pushes the dominant ripple cluster to 2·fp, so at a 5 kHz carrier the energy I have to filter sits near 10 kHz rather than 5 kHz.</p>
-      <p>I sized a second-order LC output filter from a 10 % current-ripple rule, L = 5 mH and C = 20 µF, putting the corner at ≈ 503 Hz. That is far above the 50 Hz fundamental and far below the ripple cluster, giving roughly <span class="mono">-52 dB</span> of second-order attenuation at 10 kHz.</p>
+      <p>I sized a second-order LC output filter from a 10 % current-ripple rule, L = 5 mH and C = 20 µF, putting the corner at ≈ 503 Hz. That is far above the 50 Hz fundamental and far below the ripple cluster, giving roughly <span class="mono reading">-52 dB</span> of second-order attenuation at 10 kHz.</p>
       <p>The whole model runs from one parameter script, with powergui in Continuous mode and a variable-step ode23tb solver capped at 2 µs, one hundredth of the carrier period. Then five cases: unity PF, 0.5 inductive, 0.5 capacitive, and step transients at no load and full load.</p>
     </section>
     <section class="blk">
       <h2>Case A: the specification check</h2>
-      <p>Pure resistive load at the rated operating point, R = 17.633 Ω. The measured fundamental is 324.4 V peak, or 229.4 V RMS, which is 0.26 % off the 230 V target, at <span class="mono">1.64 %</span> THD. Load current is 18.4 A peak and in phase with the voltage, giving about 2.98 kW. This is the case the specification is written about, and it passes.</p>
+      <p>Pure resistive load at the rated operating point, R = 17.633 Ω. The measured fundamental is 324.4 V peak, or 229.4 V RMS, which is 0.26 % off the 230 V target, at <span class="mono reading">1.64 %</span> THD. Load current is 18.4 A peak and in phase with the voltage, giving about 2.98 kW. This is the case the specification is written about, and it passes.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -102,10 +102,10 @@
     </section>
     <section class="blk">
       <h2>Case B: where it failed, and the fix</h2>
-      <p>The 0.5 lagging inductive case, R = 8.82 Ω with L = 48.6 mH, came in at <span class="mono">3.64 %</span> and missed the specification. Diagnosing it took most of the project.</p>
+      <p>The 0.5 lagging inductive case, R = 8.82 Ω with L = 48.6 mH, came in at <span class="mono reading">3.64 %</span> and missed the specification. Diagnosing it took most of the project.</p>
       <p>The cause was the LC filter resonating against the load. A resistive load damps that filter; an inductive one does not, so the 503 Hz resonance was free to ring. The tell was in the waveforms: the load current stayed smooth, because the load inductance filters it, while the output voltage rang. That asymmetry is what pointed at the filter rather than the modulator.</p>
-      <p>I added a 5 Ω damping resistor in series with the filter capacitor, which is also what a real capacitor's ESR contributes. THD fell from <span class="mono">3.64 %</span> to <span class="mono">2.33 %</span>, back inside specification, without touching the chosen L and C.</p>
-      <p>The fix has a price and I report it: unity-power-factor THD rose from <span class="mono">0.72 %</span> to <span class="mono">1.64 %</span>. I took that trade because a design has to hold across the whole load range, not win at one operating point.</p>
+      <p>I added a 5 Ω damping resistor in series with the filter capacitor, which is also what a real capacitor's ESR contributes. THD fell from <span class="mono reading">3.64 %</span> to <span class="mono reading">2.33 %</span>, back inside specification, without touching the chosen L and C.</p>
+      <p>The fix has a price and I report it: unity-power-factor THD rose from <span class="mono reading">0.72 %</span> to <span class="mono reading">1.64 %</span>. I took that trade because a design has to hold across the whole load range, not win at one operating point.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -117,7 +117,7 @@
     </section>
     <section class="blk">
       <h2>Case C: the opposite problem</h2>
-      <p>The 0.5 leading capacitive case, R = 8.82 Ω with C = 208 µF, gave the best distortion figure of the three at <span class="mono">1.22 %</span>, with current leading voltage by about 60 degrees and a peak near 20 A.</p>
+      <p>The 0.5 leading capacitive case, R = 8.82 Ω with C = 208 µF, gave the best distortion figure of the three at <span class="mono reading">1.22 %</span>, with current leading voltage by about 60 degrees and a peak near 20 A.</p>
       <p>The interesting number is not the THD. The fundamental came out at 352.8 V peak, or 249.5 V RMS, which is 8 % <b>above</b> the target rather than below it. The capacitive load interacts with the filter inductor and raises the output, and an open-loop modulator has no way to pull it back down. Read alongside Case B, which sagged to 213.5 V, the pair brackets the real limitation of open-loop control: the output is a function of the load, and the modulation index cannot know that.</p>
     </section>
     <section class="blk">
@@ -135,11 +135,11 @@
 <th scope="col">RMS</th>
 <th scope="col">THD</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A</th><td>R = 17.633 Ω, unity</td><td>324.4 V</td><td>229.4 V</td><td>1.64 %</td></tr>
-            <tr><th scope="row">B</th><td>R = 8.82 Ω, L = 48.6 mH, 0.5 lagging</td><td>301.9 V</td><td>213.5 V</td><td>2.33 %</td></tr>
-            <tr><th scope="row">C</th><td>R = 8.82 Ω, C = 208 µF, 0.5 leading</td><td>352.8 V</td><td>249.5 V</td><td>1.22 %</td></tr>
-            <tr><th scope="row">D</th><td>R = 1 MΩ, no-load step</td><td>≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
-            <tr><th scope="row">E</th><td>R = 17.633 Ω, full-load step</td><td>≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
+            <tr><th scope="row">A</th><td>R = 17.633 Ω, unity</td><td class="reading">324.4 V</td><td class="reading">229.4 V</td><td class="reading">1.64 %</td></tr>
+            <tr><th scope="row">B</th><td>R = 8.82 Ω, L = 48.6 mH, 0.5 lagging</td><td class="reading">301.9 V</td><td class="reading">213.5 V</td><td class="reading">2.33 %</td></tr>
+            <tr><th scope="row">C</th><td>R = 8.82 Ω, C = 208 µF, 0.5 leading</td><td class="reading">352.8 V</td><td class="reading">249.5 V</td><td class="reading">1.22 %</td></tr>
+            <tr><th scope="row">D</th><td>R = 1 MΩ, no-load step</td><td class="reading">≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
+            <tr><th scope="row">E</th><td>R = 17.633 Ω, full-load step</td><td class="reading">≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
           </tbody>
         </table>
       </div>
@@ -220,7 +220,7 @@ tend = 10/fm;                       <span class="c">% 0.2 s, 10 fundamental peri
     <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
     <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
   </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-04.</p>
+  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-11.</p>
 </footer>
 </div>
 

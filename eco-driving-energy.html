@@ -8,7 +8,7 @@
 <meta name="author" content="Mashalakh Mamedov">
 <meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D0F12">
+<meta name="theme-color" content="#101A23">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/eco-driving-energy.html">
 
 <meta property="og:type" content="article">
@@ -42,8 +42,8 @@
       <span class="u-visually-hidden">Menu</span>
     </button>
     <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#about">About</a>
       <a href="index.html#work">Projects</a>
+      <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#contact">Contact</a>
@@ -75,7 +75,7 @@
     </section>
     <section class="blk">
       <div class="callout"><p class="lab">Headline result</p>
-        <p>Baseline traction energy <span class="mono">881.5 kJ</span> against <span class="mono">795.6 kJ</span> for the eco profile. A <span class="mono">9.7 %</span> saving over a 1.29 km route, at the cost of about 5 % more trip time.</p></div>
+        <p>Baseline traction energy <span class="mono reading">881.5 kJ</span> against <span class="mono reading">795.6 kJ</span> for the eco profile. A <span class="mono reading">9.7 %</span> saving over a 1.29 km route, at the cost of about 5 % more trip time.</p></div>
     </section>
     <section class="blk">
       <h2>What the project was given</h2>
@@ -90,7 +90,7 @@
       <h2>What I did</h2>
       <p>The MATLAB and Simulink vehicle-modelling workstream: the longitudinal road-load model, the energy-to-fuel conversion and per-100 km normalisation, the parallel Simulink block implementation, the reconciliation between script and block model, and the comparison script and results plots.</p>
       <p><b>My teammate built the SUMO microscopic traffic scenario</b> and exported the two ego speed profiles. The two workstreams met at a single interface: his speed profiles, my energy model.</p>
-      <p>Fuel equivalent falls from 8.47 to 7.62 L/100 km. Mean absolute acceleration falls from 1.05 to <span class="mono">0.88 m/s²</span>, a reduction of about 16 %. Because the two runs differ slightly in distance (0.3 %) and time (5 %), the saving is reported per kilometre rather than as a raw total.</p>
+      <p>Fuel equivalent falls from 8.47 to 7.62 L/100 km. Mean absolute acceleration falls from 1.05 to <span class="mono reading">0.88 m/s²</span>, a reduction of about 16 %. Because the two runs differ slightly in distance (0.3 %) and time (5 %), the saving is reported per kilometre rather than as a raw total.</p>
     </section>
     <section class="blk">
       <div class="codewrap">
@@ -143,7 +143,7 @@ L_per_100km = fuel_L / dist_km * 100;</pre>
       <h2>Scope and limitations</h2>
       <ul class="limits">
         <li>V2V is an assumption, not an implementation. No radio link, no protocol, no communication model.</li>
-        <li>The 0.0 % agreement between script and Simulink is a <b>consistency check</b> after aligning both implementations, not independent validation.</li>
+        <li>The 0.0 % difference between script and Simulink is a <b>consistency check</b> after aligning both implementations, not independent validation.</li>
         <li>Simulink, not Simscape. A block-diagram implementation of the same equations, not a physical network model.</li>
         <li>Constant average engine efficiency, a flat road, no engine map and no gearbox model.</li>
         <li>Simulation only. No vehicle, no dynamometer, no measured fuel.</li>
@@ -167,7 +167,7 @@ L_per_100km = fuel_L / dist_km * 100;</pre>
     <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
     <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
   </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-04.</p>
+  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-11.</p>
 </footer>
 </div>
 
