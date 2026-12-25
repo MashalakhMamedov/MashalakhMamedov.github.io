@@ -1,166 +1,141 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UR5e Dynamic Simulation: Inventor CAD Dynamics against MATLAB · Mashalakh Mamedov</title>
-<meta name="description" content="A 95-second film and engineering case study on modelling a UR5e in Autodesk Inventor and comparing joint torques with a teammate’s MATLAB model.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboLatte UR5e Dynamics in Inventor and MATLAB · Mashalakh Mamedov</title><meta name="description" content="A 95-second case study film shows the simulated cup route and compares the joint torque samples I extracted in Inventor with my teammate’s MATLAB results.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/robolatte-ur5e.html">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="UR5e Dynamic Simulation: Inventor CAD Dynamics against MATLAB · Mashalakh Mamedov">
-<meta property="og:description" content="A 95-second film and engineering case study on modelling a UR5e in Autodesk Inventor and comparing joint torques with a teammate’s MATLAB model.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/robolatte-ur5e.html">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/robolatte__ur5e_clean-1120.webp">
-<meta property="og:image:width" content="1120">
-<meta property="og:image:height" content="860">
-<meta property="og:image:alt" content="RoboLatte, UR5e Dynamic Simulation: Robotics · CAD dynamics">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="UR5e Dynamic Simulation: Inventor CAD Dynamics against MATLAB · Mashalakh Mamedov">
-<meta name="twitter:description" content="A 95-second film and engineering case study on modelling a UR5e in Autodesk Inventor and comparing joint torques with a teammate’s MATLAB model.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/robolatte__ur5e_clean-1120.webp">
-<meta name="twitter:image:alt" content="RoboLatte, UR5e Dynamic Simulation: Robotics · CAD dynamics">
+<meta property="og:title" content="RoboLatte UR5e Dynamics in Inventor and MATLAB · Mashalakh Mamedov"><meta property="og:description" content="A 95-second case study film shows the simulated cup route and compares the joint torque samples I extracted in Inventor with my teammate’s MATLAB results.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/robolatte-ur5e.html"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/robolatte__ur5e_clean-1120.webp">
+<meta property="og:image:width" content="1120"><meta property="og:image:height" content="860"><meta property="og:image:alt" content="RoboLatte UR5e Dynamics in Inventor and MATLAB · Mashalakh Mamedov">
+<meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/robolatte__ur5e_clean-1120.webp">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="case robo">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-robo">
-<main class="wrap" id="main">
-
-  <a class="back" href="index.html#work">&larr; All work</a>
-
-  <div class="phead">
-    <p class="pk">03 · Robotics · CAD dynamics</p>
-    <h1>RoboLatte, UR5e Dynamic Simulation</h1>
-    <p class="lede">How much torque does a robot arm need to move a cup between coffee stations? I built the UR5e simulation in Autodesk Inventor and compared its results with my teammate’s MATLAB model.</p>
-    <dl class="meta">
-      <div><dt>Course</dt><dd>MSc Robot Mechanics</dd></div>
-      <div><dt>Date</dt><dd>January 2026</dd></div>
-      <div><dt>Team</dt><dd>Two people. I built the Inventor model.</dd></div>
-      <div><dt>Nature</dt><dd>Simulation and CAD only</dd></div>
-    </dl>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="index.html#work">Projects</a>
+ <a href="index.html#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-robo"><div class="case-hero robo">
+    <div class="frame">
+      <a class="back" href="index.html#work">← All projects</a>
+      <div class="case-grid">
+        <div class="phead">
+          <p class="pk">03 · Robotics · CAD dynamics</p>
+          <h1>RoboLatte UR5e Simulation</h1>
+          <p class="lede">I built the Inventor model of a UR5e carrying a cup between coffee stations. At the first sample, its elbow torque came out far below the result from my teammate’s MATLAB model.</p>
+        </div>
+        <div class="case-art"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 10)"><g opacity=".45" stroke-dasharray="5 6"><circle cx="249" cy="194" r="163"/><circle cx="249" cy="194" r="100"/><path d="M15 99h470M15 220h470M106 20v260M307 20v260"/></g>
+<g stroke="var(--ink)" stroke-width="3" fill="var(--paper)">
+<path d="M77 259h73l-6-29H84l-7 29ZM98 215l99-164 34 21-99 164zM211 39l166 49-10 37-166-49zM359 111l-23 81 30 9 23-81zM334 189l-22-9-9 29 60 17 10-29z"/>
+<g><circle cx="114" cy="218" r="32"/><g fill="var(--spot)"><circle cx="114" cy="218" r="25"/></g><circle cx="114" cy="218" r="6"/></g><g><circle cx="215" cy="59" r="32"/><g fill="var(--spot)"><circle cx="215" cy="59" r="25"/></g><circle cx="215" cy="59" r="6"/></g><g><circle cx="372" cy="107" r="27"/><g fill="var(--spot)"><circle cx="372" cy="107" r="20"/></g><circle cx="372" cy="107" r="6"/></g><g><circle cx="354" cy="204" r="21"/><g fill="var(--spot)"><circle cx="354" cy="204" r="14"/></g><circle cx="354" cy="204" r="6"/></g>
+<path d="M74 260h82v9H74zM287 188h22v10h-22zM240 179h47l-6 49h-35zM284 186c25-4 18 25-2 23"/></g><path class="accent" stroke-width="3" stroke-dasharray="4 8" d="M263 230v35H450"/></g></svg></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>MSc Robot Mechanics</dd></div>
+        <div><dt>Date</dt><dd>January 2026</dd></div>
+        <div><dt>Team</dt><dd>Two people. I built the Inventor model.</dd></div>
+        <div><dt>Nature</dt><dd>Simulation and CAD only</dd></div>
+      </dl>
+      <details class="contents">
+    <summary>Jump to a section</summary>
+    <nav aria-label="Case study contents"><a href="#the-cup-route">The cup route</a>
+<a href="#what-the-torque-samples-can-show">What the torque samples can show</a>
+<a href="#from-cad-assembly-to-joint-torques">From CAD assembly to joint torques</a>
+<a href="#matching-the-joint-zero-positions">Matching the joint zero positions</a>
+<a href="#two-readings-in-the-report">Two readings in the report</a>
+<a href="#how-i-would-investigate-the-gap">How I would investigate the gap</a>
+<a href="#limits-of-the-study">Limits of the study</a></nav>
+  </details>
+    </div>
   </div>
 
   <div class="pbody">
     <section class="blk">
       <figure class="hfig">
       <div class="videowrap">
-        <video aria-label="RoboLatte UR5e simulation and torque comparison" controls playsinline preload="none" width="1920" height="1080" poster="assets/images/robolatte__simulation_poster-1000.webp">
+        <video aria-label="RoboLatte UR5e simulation and torque comparison" controls muted playsinline preload="none" width="1920" height="1080" poster="assets/images/robolatte__simulation_poster-1000.webp">
           <source src="assets/media/2026-12-18_robolatte_case_study.mp4" type="video/mp4">
         </video>
       </div>
-      <figcaption><span class="fig">VIDEO</span><span>95 seconds, no audio. The film shows the cup route at reduced speed and uses the torque values from our report’s comparison tables.</span></figcaption>
+      <figcaption><span class="fig">VIDEO</span><span>The 95-second film is silent. It slows down the cup route and uses torque values from our report’s comparison tables.</span></figcaption>
       </figure>
     </section>
     <section class="blk">
       <figure class="hfig"><img src="assets/images/robolatte__ur5e_clean-1120.webp" srcset="assets/images/robolatte__ur5e_clean-1120.webp 1120w" sizes="(max-width: 1060px) 100vw, 1004px" width="1120" height="860" loading="eager" decoding="async" alt="UR5e assembly at a task pose in Autodesk Inventor">
-        <figcaption><span class="fig">FIG 01</span><span>UR5e assembly at a task pose, built and constrained by me in Autodesk Inventor. Basis for the dynamic simulation.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 01</span><span>The UR5e assembly I built and constrained in Autodesk Inventor, shown at a task pose.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <div class="callout"><p class="lab">Headline result</p>
-        <p>At one second, the models differed by a factor of about 12 for <b>Joint 3</b>. MATLAB gave 18.05 N·m and Inventor gave 1.47 N·m. We sampled three instants, so this was a <b>screening comparison only</b>. The cause remains unresolved.</p></div>
+      <div class="callout"><p class="lab">The elbow at one second</p>
+        <p>MATLAB gave 18.05 N·m at Joint 3 and Inventor gave 1.47 N·m, a factor of about 12. Three sampled instants made this a screening comparison only. The cause remains unresolved.</p></div>
     </section>
     <section class="blk">
-      <h2>The task</h2>
-      <p>Our two-person team modelled a UR5e moving from its home position to pick up a cup, collect espresso and milk, then serve the drink. Each of the four moves took 2 s. We sampled the 8 s trajectory every 50 ms.</p>
-      <p>The cup and its contents added a downward load of about 3 N at the end effector. The course model assumed an actuator limit of ± 50 N·m.</p>
+      <h2 id="the-cup-route" tabindex="-1">The cup route</h2>
+      <p>We modelled four 2 s moves from home through cup pickup, espresso, milk and service. We sampled the 8 s trajectory every 50 ms.</p>
+      <p>The model used a downward load of about 3 N for the cup and its contents. The ± 50 N·m actuator limit came from the coursework.</p>
     </section>
     <section class="blk">
-      <h2>What we compared</h2>
-      <p>We checked the sign and relative size of joint torques at 1, 4 and 6 s. Inventor reports reaction torques, so the sign depends on the reference convention. Our report focused on broad trends and set no numerical error tolerance.</p>
+      <h2 id="what-the-torque-samples-can-show" tabindex="-1">What the torque samples can show</h2>
+      <p>We compared the sign and relative size of joint torques at 1, 4 and 6 s. Inventor gives reaction torques, whose signs depend on the joint reference convention. We looked for broad trends without setting a numerical error tolerance.</p>
     </section>
     <section class="blk">
-      <h2>My work in Inventor</h2>
-      <p>I built the UR5e assembly and constrained all six revolute joints. I drove each joint with cubic ramps, used the CAD model’s link masses and inertias, set vertical gravity to −9810 mm/s² and applied the 3 N load.</p>
-      <p>I read the driving forces in Inventor’s Output Grapher and divided the values in N·mm by 1,000 to obtain N·m.</p>
-      <p><b>My teammate handled the MATLAB kinematics, trajectory planning and inverse dynamics.</b></p>
+      <h2 id="from-cad-assembly-to-joint-torques" tabindex="-1">From CAD assembly to joint torques</h2>
+      <p>I constrained the six revolute joints and drove each with cubic ramps. I used the CAD link masses and inertias, set vertical gravity to −9810 mm/s² and applied the 3 N load.</p>
+      <p>I extracted the driving forces from Inventor’s Output Grapher and divided the values in N·mm by 1,000 to get N·m. My teammate led the MATLAB kinematics, trajectory planning and inverse dynamics. I contributed to that shared work and presented it.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/robolatte__inventor_imposed_joint_motion_cubic_ramp-900.webp" srcset="assets/images/robolatte__inventor_imposed_joint_motion_cubic_ramp-640.webp 640w, assets/images/robolatte__inventor_imposed_joint_motion_cubic_ramp-900.webp 900w" sizes="(max-width: 880px) 100vw, 487px" width="900" height="706" loading="lazy" decoding="async" alt="Imposed cubic ramp motion defined on a revolute joint in Inventor">
-        <figcaption><span class="fig">FIG 02</span><span>Inventor’s cubic ramp for Joint 1. The highlighted interval covers the first two seconds.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 02</span><span>The first two seconds of the imposed cubic ramp for Joint 1.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/robolatte__inventor_dynamic_sim_gravity_setup-819.webp" srcset="assets/images/robolatte__inventor_dynamic_sim_gravity_setup-640.webp 640w, assets/images/robolatte__inventor_dynamic_sim_gravity_setup-819.webp 819w" sizes="(max-width: 880px) 100vw, 487px" width="819" height="741" loading="lazy" decoding="async" alt="Dynamic Simulation gravity vector setup in Inventor">
-        <figcaption><span class="fig">FIG 03</span><span>Vertical gravity in the Inventor model.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 03</span><span>Vertical gravity in the Inventor Dynamic Simulation setup.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>Aligning the joint angles</h2>
-      <p>I aligned the reference planes of the Inventor joints with the zero positions in the MATLAB model. Then I checked the home pose and entered each waypoint. For example, Joint 1 moved from 151.32° at home to 146.074° at cup pickup over the first 2 s.</p>
+      <h2 id="matching-the-joint-zero-positions" tabindex="-1">Matching the joint zero positions</h2>
+      <p>I used an offset for each Inventor joint to match its zero position to the MATLAB convention. After checking the home pose, I entered the waypoints. Joint 1 moved from 151.32° at home to 146.074° at cup pickup over the first 2 s.</p>
     </section>
     <section class="blk">
-      <h2>What the simulations showed</h2>
-      <p>The models put more load on the shoulder and elbow than on the wrist. At 1 s the models differed by a factor of about 12 at the elbow, Joint 3. By 4 s the Joint 3 values were closer, at 16.58 N·m in MATLAB and 8.93 N·m in Inventor.</p>
-      <p>At 4 s, the team’s comparison table gives 47.6764 N·m for Joint 2 in MATLAB and 30.4052 N·m in Inventor. The MATLAB result is about 57 % higher.</p>
-      <p><b>Our report contains two sets of MATLAB results for 4 s.</b> The screenshot in Figure 4.8 shows 42.7688 N·m for Joint 2 and 15.0340 N·m for Joint 3. Section 4.5.2 gives 47.6764 and 16.5778 N·m respectively. I used the latter set because it matches the team’s comparison table below. The reason for the discrepancy is still open.</p>
+      <h2 id="two-readings-in-the-report" tabindex="-1">Two readings in the report</h2>
+      <p>Both models put more load on the shoulder and elbow than on the wrist. At 4 s the comparison table gives 47.6764 N·m for Joint 2 in MATLAB and 30.4052 N·m in Inventor, about 57 % higher in MATLAB. At Joint 3 the rounded values are 16.58 N·m and 8.93 N·m.</p>
+      <p>The MATLAB screenshot in Figure 4.8 shows 42.7688 N·m for Joint 2 and 15.0340 N·m for Joint 3 at 4 s. The film and the comparison below use section 4.5.2, which reports 47.6764 and 16.5778 N·m and matches the team’s table. We have yet to explain why the screenshot differs.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/robolatte__inventor_driving_force_output_grapher-1400.webp" srcset="assets/images/robolatte__inventor_driving_force_output_grapher-640.webp 640w, assets/images/robolatte__inventor_driving_force_output_grapher-960.webp 960w, assets/images/robolatte__inventor_driving_force_output_grapher-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="691" loading="lazy" decoding="async" alt="Inventor Output Grapher driving force curves">
-        <figcaption><span class="fig">FIG 04</span><span>Driving forces in Inventor during the first second. The selected row shows 1467.01 N·mm for Joint 3, or 1.47 N·m.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 04</span><span>Inventor’s driving force for Joint 3 reads 1467.01 N·mm at 1 s, equivalent to 1.47 N·m.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/robolatte__matlab_vs_inventor_joint_torques-800.webp" srcset="assets/images/robolatte__matlab_vs_inventor_joint_torques-640.webp 640w, assets/images/robolatte__matlab_vs_inventor_joint_torques-800.webp 800w" sizes="(max-width: 880px) 100vw, 487px" width="800" height="1029" loading="lazy" decoding="async" alt="Joint torques, MATLAB against Inventor">
-        <figcaption><span class="fig">FIG 05</span><span>Joint torques at 4 s in N·m. These values come from the comparison in section 4.5.2 of the report.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 05</span><span>Joint torques at 4 s in N·m, using section 4.5.2 of the report.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>How I would investigate the gap</h2>
-      <p>I would first rerun both models with identical joint positions, speeds and accelerations at each sample. Then I would vary the link inertias, damping and load assumptions one at a time. We did not isolate those effects in this project.</p>
+      <h2 id="how-i-would-investigate-the-gap" tabindex="-1">How I would investigate the gap</h2>
+      <p>I would first rerun both models with identical joint positions, speeds and accelerations at each sample. Then I would vary the link inertias, damping and load assumptions one at a time.</p>
     </section>
     <section class="blk">
-      <h2>Scope and limitations</h2>
+      <h2 id="limits-of-the-study" tabindex="-1">Limits of the study</h2>
       <ul class="limits">
-        <li>Simulation and CAD only. We did not run the trajectory on a physical robot or integrate a force sensor.</li>
-        <li><b>The torque values differ substantially.</b> Three samples cannot establish the maximum torque over the full motion or show whether the arm can safely complete it.</li>
-        <li>The largest MATLAB value in our comparison table is about 47.7 N·m. The ± 50 N·m limit was a course assumption.</li>
+        <li>Simulation and CAD only. The course model represented the payload as a fixed force at the end effector.</li>
+        <li>The torque values differ substantially. Three samples leave the peak torque over the full motion unknown.</li>
+        <li>The largest MATLAB value in the comparison table is about 47.7 N·m. The ± 50 N·m limit is a course assumption.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
-      <a href="fire-smoke-segmentation.html">&larr; Fire and Smoke Semantic Segmentation</a>
-      <a href="eco-driving-energy.html">Next: V2V-Inspired Eco-Driving Energy Analysis &rarr;</a>
+      <a href="fire-smoke-segmentation.html">&larr; Fire and Smoke Segmentation</a>
+      <a href="eco-driving-energy.html">Next · V2V-Inspired Eco-Driving &rarr;</a>
     </nav>
   </div>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+</div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>

@@ -1,134 +1,122 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3 kVA H-Bridge Inverter: SPWM Design and THD Validation · Mashalakh Mamedov</title>
-<meta name="description" content="Case study: a 3 kVA single-phase H-bridge inverter designed and validated in MATLAB and Simulink. 1.64 % output THD against a 3 % requirement, an LC resonance under inductive load, and the damping trade-off that brought it back inside specification.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 kVA H-Bridge Inverter and LC Filter Damping · Mashalakh Mamedov</title><meta name="description" content="I designed and simulated a 3 kVA H-bridge inverter in MATLAB and Simulink, then traced excess distortion under inductive load to its LC output filter.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/h-bridge-inverter.html">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="3 kVA H-Bridge Inverter: SPWM Design and THD Validation · Mashalakh Mamedov">
-<meta property="og:description" content="Case study: a 3 kVA single-phase H-bridge inverter designed and validated in MATLAB and Simulink. 1.64 % output THD against a 3 % requirement, an LC resonance under inductive load, and the damping trade-off that brought it back inside specification.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/h-bridge-inverter.html">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/inverter__simulink_model_casea_unity_pf-1208.webp">
-<meta property="og:image:width" content="1208">
-<meta property="og:image:height" content="447">
-<meta property="og:image:alt" content="3 kVA Single-Phase H-Bridge Inverter: Power electronics · Simulation only">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="3 kVA H-Bridge Inverter: SPWM Design and THD Validation · Mashalakh Mamedov">
-<meta name="twitter:description" content="Case study: a 3 kVA single-phase H-bridge inverter designed and validated in MATLAB and Simulink. 1.64 % output THD against a 3 % requirement, an LC resonance under inductive load, and the damping trade-off that brought it back inside specification.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/inverter__simulink_model_casea_unity_pf-1208.webp">
-<meta name="twitter:image:alt" content="3 kVA Single-Phase H-Bridge Inverter: Power electronics · Simulation only">
+<meta property="og:title" content="3 kVA H-Bridge Inverter and LC Filter Damping · Mashalakh Mamedov"><meta property="og:description" content="I designed and simulated a 3 kVA H-bridge inverter in MATLAB and Simulink, then traced excess distortion under inductive load to its LC output filter.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/h-bridge-inverter.html"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/inverter__simulink_model_casea_unity_pf-1208.webp">
+<meta property="og:image:width" content="1208"><meta property="og:image:height" content="447"><meta property="og:image:alt" content="3 kVA H-Bridge Inverter and LC Filter Damping · Mashalakh Mamedov">
+<meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/inverter__simulink_model_casea_unity_pf-1208.webp">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="case inv">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-inv">
-<main class="wrap" id="main">
-
-  <a class="back" href="index.html#work">&larr; All work</a>
-
-  <div class="phead">
-    <p class="pk">01 · Power electronics</p>
-    <h1>3 kVA Single-Phase H-Bridge Inverter</h1>
-    <p class="lede">Take an inverter from a written specification to a validated simulation, and prove the harmonic distortion holds across load power factors rather than only at the easy resistive design point. Five load cases, one parameterised model.</p>
-    <dl class="meta">
-      <div><dt>Course</dt><dd>MSc Power Electronics and Electrical Drives</dd></div>
-      <div><dt>Date</dt><dd>A.Y. 2025/26</dd></div>
-      <div><dt>Team</dt><dd>Individual project</dd></div>
-      <div><dt>Nature</dt><dd>Simulation only</dd></div>
-    </dl>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="index.html#work">Projects</a>
+ <a href="index.html#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-inv"><div class="case-hero inv"><svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" class="traces" fill="none" stroke="currentColor" aria-hidden="true"><g transform="translate(0,0)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(11,11)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(22,22)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(33,33)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(44,44)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(55,55)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(66,66)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(77,77)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(88,88)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g></svg>
+    <div class="frame">
+      <a class="back" href="index.html#work">← All projects</a>
+      <div class="case-grid">
+        <div class="phead">
+          <p class="pk">01 · Power electronics</p>
+          <h1>3 kVA Single-Phase H-Bridge Inverter</h1>
+          <p class="lede">In Simulink, the output voltage rang when I connected an inductive load. A resistor reduced the ringing but increased distortion under resistive load.</p>
+        </div>
+        <div class="case-art"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="3">
+<path d="M75 76H214 M342 76H460V250H75V190 M75 136V76 M376 76V117l-9 6 18 11-18 11 18 11-9 6v26m-19 0h38m-38 9h38m-19 0v53 M460 139h-11v53h22v-53h-11"/>
+<g transform="translate(214 76)"><path d="M0 0 h16a12 12 0 0 1 24 0 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0 a12 12 0 0 1 24 0 h16"/></g>
+<circle cx="75" cy="163" r="27"/>
+<path d="M57 163q9 -18 18 0t18 0"/>
+<g class="accent"><circle cx="376" cy="76" r="6" fill="currentColor" stroke="none"/><circle cx="376" cy="250" r="6" fill="currentColor" stroke="none"/>
+<path d="M348 105H405V174H348Z" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M112 164.0L113 166.3L114 168.5L116 170.8L117 173.0L118 175.1L119 177.2L121 179.2L122 181.0L123 182.8L124 184.5L125 186.1L127 187.5L128 188.7L129 189.8L130 190.8L132 191.6L133 192.2L134 192.6L135 192.9L136 193.0L138 192.9L139 192.6L140 192.2L141 191.6L142 190.8L144 189.8L145 188.7L146 187.5L147 186.1L149 184.5L150 182.8L151 181.0L152 179.2L153 177.2L155 175.1L156 173.0L157 170.8L158 168.5L160 166.3L161 164.0L162 161.7L163 159.5L164 157.2L166 155.0L167 152.9L168 150.8L169 148.8L171 147.0L172 145.2L173 143.5L174 141.9L175 140.5L177 139.3L178 138.2L179 137.2L180 136.4L181 135.8L183 135.4L184 135.1L185 135.0L186 135.1L188 135.4L189 135.8L190 136.4L191 137.2L192 138.2L194 139.3L195 140.5L196 141.9L197 143.5L199 145.2L200 147.0L201 148.8L202 150.8L203 152.9L205 155.0L206 157.2L207 159.5L208 161.7L210 164.0L211 166.3L212 168.5L213 170.8L214 173.0L216 175.1L217 177.2L218 179.2L219 181.0L220 182.8L222 184.5L223 186.1L224 187.5L225 188.7L227 189.8L228 190.8L229 191.6L230 192.2L231 192.6L233 192.9L234 193.0L235 192.9L236 192.6L238 192.2L239 191.6L240 190.8L241 189.8L242 188.7L244 187.5L245 186.1L246 184.5L247 182.8L249 181.0L250 179.2L251 177.2L252 175.1L253 173.0L255 170.8L256 168.5L257 166.3L258 164.0L259 161.7L261 159.5L262 157.2L263 155.0L264 152.9L266 150.8L267 148.8L268 147.0L269 145.2L270 143.5L272 141.9L273 140.5L274 139.3L275 138.2L277 137.2L278 136.4L279 135.8L280 135.4L281 135.1L283 135.0L284 135.1L285 135.4L286 135.8L288 136.4L289 137.2L290 138.2L291 139.3L292 140.5L294 141.9L295 143.5L296 145.2L297 147.0L298 148.8L300 150.8L301 152.9L302 155.0L303 157.2L305 159.5L306 161.7L307 164.0"/></g></g></svg></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>MSc Power Electronics and Electrical Drives</dd></div>
+        <div><dt>Date</dt><dd>A.Y. 2025/26</dd></div>
+        <div><dt>Team</dt><dd>Individual project</dd></div>
+        <div><dt>Nature</dt><dd>Simulation only</dd></div>
+      </dl>
+      <details class="contents">
+    <summary>Jump to a section</summary>
+    <nav aria-label="Case study contents"><a href="#design-targets">Design targets</a>
+<a href="#modulation-and-filter-design">Modulation and filter design</a>
+<a href="#case-a-at-rated-resistive-load">Case A at rated resistive load</a>
+<a href="#case-b-and-the-ringing-voltage">Case B and the ringing voltage</a>
+<a href="#case-c-and-the-voltage-rise">Case C and the voltage rise</a>
+<a href="#five-simulated-load-cases">Five simulated load cases</a>
+<a href="#cases-d-and-e-under-a-step-input">Cases D and E under a step input</a>
+<a href="#shared-model-parameters">Shared model parameters</a>
+<a href="#limits-of-the-study">Limits of the study</a></nav>
+  </details>
+    </div>
   </div>
 
   <div class="pbody">
     <section class="blk">
       <figure class="hfig"><img src="assets/images/inverter__simulink_model_casea_unity_pf-1208.webp" srcset="assets/images/inverter__simulink_model_casea_unity_pf-640.webp 640w, assets/images/inverter__simulink_model_casea_unity_pf-1208.webp 1208w" sizes="(max-width: 1060px) 100vw, 1004px" width="1208" height="447" loading="eager" decoding="async" alt="Simulink model of the H-bridge inverter, unity power factor case">
-        <figcaption><span class="fig">FIG 01</span><span>The Simulink model, unity power factor case. Four stages left to right: unipolar SPWM modulator, universal-bridge power stage, damped LC output filter, and the load with measurements. Every case in the matrix is its own .slx built from this template.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 01</span><span>Unity power factor model in Simulink. From left to right, the unipolar SPWM modulator drives an IGBT/diode bridge, followed by the damped LC filter and the load.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <div class="callout"><p class="lab">Headline result</p>
-        <p><span class="mono reading">1.64 %</span> output voltage THD at full load and unity power factor, against a below-3 % requirement. All three steady-state power factors pass: <span class="mono reading">1.64 %</span> unity, <span class="mono reading">2.33 %</span> at 0.5 lagging, <span class="mono reading">1.22 %</span> at 0.5 leading.</p></div>
+      <div class="callout"><p class="lab">Steady-state distortion</p>
+        <p>With damping, output voltage THD was 1.64 % at unity power factor, below the 3 % limit for that test. I also measured 2.33 % at 0.5 lagging and 1.22 % at 0.5 leading in the simulation.</p></div>
     </section>
     <section class="blk">
-      <h2>The problem</h2>
-      <p>400 V DC bus in, 230 V RMS at 50 Hz out, unipolar SPWM, open-loop voltage control, total harmonic distortion below 3 % at full load. The binding requirement is the second one: <b>THD has to hold across load power factors</b>, not only at the resistive design point.</p>
+      <h2 id="design-targets" tabindex="-1">Design targets</h2>
+      <p>I designed for a 400 V DC input and a 230 V RMS, 50 Hz output with open-loop voltage control. The steady-state distortion target was below 3 % at full load and unity power factor.</p>
     </section>
     <section class="blk">
-      <h2>What I did</h2>
-      <p>Individual coursework, and I owned all of it: the analytical design, the Simulink implementation, the five validation cases, the FFT and THD analysis, semiconductor selection and the report.</p>
-      <p>I derived the modulation index from m·Ea = √2 · 230, giving m ≈ 0.8132 on the 400 V bus, which keeps a real margin below the linear SPWM limit of 1. Unipolar modulation was chosen deliberately over bipolar: it pushes the dominant ripple cluster to 2·fp, so at a 5 kHz carrier the energy I have to filter sits near 10 kHz rather than 5 kHz.</p>
-      <p>I sized a second-order LC output filter from a 10 % current-ripple rule, L = 5 mH and C = 20 µF, putting the corner at ≈ 503 Hz. That is far above the 50 Hz fundamental and far below the ripple cluster, giving roughly <span class="mono reading">-52 dB</span> of second-order attenuation at 10 kHz.</p>
-      <p>The whole model runs from one parameter script, with powergui in Continuous mode and a variable-step ode23tb solver capped at 2 µs, one hundredth of the carrier period. Then five cases: unity PF, 0.5 inductive, 0.5 capacitive, and step transients at no load and full load.</p>
+      <h2 id="modulation-and-filter-design" tabindex="-1">Modulation and filter design</h2>
+      <p>I derived a modulation index of about 0.8132 from the DC bus and the required peak output. With unipolar SPWM and a 5 kHz carrier, the dominant switching ripple appears near 10 kHz.</p>
+      <p>I used a 10 % current-ripple rule to size the 5 mH inductor. With a 20 µF capacitor, the undamped filter had a natural frequency of about 503 Hz and a calculated gain of −52 dB at 10 kHz.</p>
+      <p>I built the model in Simscape Electrical Specialized Power Systems and used continuous powergui with <span class="mono">ode23tb</span>, limiting the solver step to 2 µs. I ran three steady-state power factors and two step tests, at no load and full load.</p>
     </section>
     <section class="blk">
-      <h2>Case A: the specification check</h2>
-      <p>Pure resistive load at the rated operating point, R = 17.633 Ω. The measured fundamental is 324.4 V peak, or 229.4 V RMS, which is 0.26 % off the 230 V target, at <span class="mono reading">1.64 %</span> THD. Load current is 18.4 A peak and in phase with the voltage, giving about 2.98 kW. This is the case the specification is written about, and it passes.</p>
+      <h2 id="case-a-at-rated-resistive-load" tabindex="-1">Case A at rated resistive load</h2>
+      <p>At 17.633 Ω the fundamental reached 324.4 V peak, or 229.4 V RMS, within 0.26 % of the 230 V target. The in-phase current peaked at 18.4 A, giving about 2.98 kW. The powergui FFT gave 1.64 % voltage THD.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/inverter__casea_fft_thd_1p64pct-1400.webp" srcset="assets/images/inverter__casea_fft_thd_1p64pct-640.webp 640w, assets/images/inverter__casea_fft_thd_1p64pct-960.webp 960w, assets/images/inverter__casea_fft_thd_1p64pct-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="911" loading="lazy" decoding="async" alt="FFT analysis showing 1.64 percent THD at unity power factor">
-        <figcaption><span class="fig">FIG 02</span><span>powergui FFT of the filtered output at full load, unity power factor. THD 1.64 %, fundamental peak 324.4 V. Residual energy sits at the carrier and its sidebands.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 02</span><span>FFT of the filtered voltage at full resistive load. The 324.4 V peak fundamental has 1.64 % THD.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/inverter__casea_voltage_current_in_phase-1394.webp" srcset="assets/images/inverter__casea_voltage_current_in_phase-640.webp 640w, assets/images/inverter__casea_voltage_current_in_phase-960.webp 960w, assets/images/inverter__casea_voltage_current_in_phase-1394.webp 1394w" sizes="(max-width: 880px) 100vw, 487px" width="1394" height="912" loading="lazy" decoding="async" alt="Voltage and current in phase at unity power factor">
-        <figcaption><span class="fig">FIG 03</span><span>Case A steady state. Output voltage and current in phase, confirming unity power factor. Voltage is scaled by 1/20 so both fit one axis.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 03</span><span>Case A voltage and current are in phase. The plot scales voltage by 1/20 to fit both traces on one axis.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>Case B: where it failed, and the fix</h2>
-      <p>The 0.5 lagging inductive case, R = 8.82 Ω with L = 48.6 mH, came in at <span class="mono reading">3.64 %</span> and missed the specification. Diagnosing it took most of the project.</p>
-      <p>The cause was the LC filter resonating against the load. A resistive load damps that filter; an inductive one does not, so the 503 Hz resonance was free to ring. The tell was in the waveforms: the load current stayed smooth, because the load inductance filters it, while the output voltage rang. That asymmetry is what pointed at the filter rather than the modulator.</p>
-      <p>I added a 5 Ω damping resistor in series with the filter capacitor, which is also what a real capacitor's ESR contributes. THD fell from <span class="mono reading">3.64 %</span> to <span class="mono reading">2.33 %</span>, back inside specification, without touching the chosen L and C.</p>
-      <p>The fix has a price and I report it: unity-power-factor THD rose from <span class="mono reading">0.72 %</span> to <span class="mono reading">1.64 %</span>. I took that trade because a design has to hold across the whole load range, not win at one operating point.</p>
+      <h2 id="case-b-and-the-ringing-voltage" tabindex="-1">Case B and the ringing voltage</h2>
+      <p>With a 0.5 lagging load of 8.82 Ω and 48.6 mH, voltage THD was 3.64 %. The load current stayed smooth while the output voltage rang near the 503 Hz filter resonance. The current trace helped me narrow the problem to the filter.</p>
+      <p>I put a 5 Ω resistor in series with the filter capacitor. That brought inductive-load THD down to 2.33 % with the same L and C. Unity-power-factor THD rose from 0.72 % to 1.64 %, which still met the limit.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/inverter__simulink_model_caseb_inductive_damped-1207.webp" srcset="assets/images/inverter__simulink_model_caseb_inductive_damped-640.webp 640w, assets/images/inverter__simulink_model_caseb_inductive_damped-1207.webp 1207w" sizes="(max-width: 880px) 100vw, 487px" width="1207" height="445" loading="lazy" decoding="async" alt="Simulink model with the damped filter capacitor branch">
-        <figcaption><span class="fig">FIG 04</span><span>The 0.5 PF inductive case with the damped capacitor branch, C = 20 µF in series with Rd = 5 Ω, and the load changed to R = 8.82 Ω with L = 48.6 mH.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 04</span><span>Inductive model with a 5 Ω resistor in series with the 20 µF filter capacitor. The load is 8.82 Ω with 48.6 mH.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/inverter__caseb_fft_thd_2p33pct_after_damping-1400.webp" srcset="assets/images/inverter__caseb_fft_thd_2p33pct_after_damping-640.webp 640w, assets/images/inverter__caseb_fft_thd_2p33pct_after_damping-960.webp 960w, assets/images/inverter__caseb_fft_thd_2p33pct_after_damping-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="911" loading="lazy" decoding="async" alt="FFT after adding the damping resistor">
-        <figcaption><span class="fig">FIG 05</span><span>Inductive load after the 5 Ω series damping resistor. THD 2.33 %, back inside specification.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 05</span><span>The FFT gives 2.33 % voltage THD after adding series damping.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>Case C: the opposite problem</h2>
-      <p>The 0.5 leading capacitive case, R = 8.82 Ω with C = 208 µF, gave the best distortion figure of the three at <span class="mono reading">1.22 %</span>, with current leading voltage by about 60 degrees and a peak near 20 A.</p>
-      <p>The interesting number is not the THD. The fundamental came out at 352.8 V peak, or 249.5 V RMS, which is 8 % <b>above</b> the target rather than below it. The capacitive load interacts with the filter inductor and raises the output, and an open-loop modulator has no way to pull it back down. Read alongside Case B, which sagged to 213.5 V, the pair brackets the real limitation of open-loop control: the output is a function of the load, and the modulation index cannot know that.</p>
+      <h2 id="case-c-and-the-voltage-rise" tabindex="-1">Case C and the voltage rise</h2>
+      <p>The 0.5 leading load of 8.82 Ω and 208 µF gave 1.22 % distortion. Current led voltage by about 60 degrees and peaked near 20 A.</p>
+      <p>The fundamental reached 352.8 V peak, or 249.5 V RMS, about 8 % above target. The inductive case sat at 213.5 V RMS. With fixed modulation, the output voltage moved with the load.</p>
     </section>
     <section class="blk">
       <figure class="hfig"><img src="assets/images/inverter__casec_current_leading_voltage-1394.webp" srcset="assets/images/inverter__casec_current_leading_voltage-640.webp 640w, assets/images/inverter__casec_current_leading_voltage-960.webp 960w, assets/images/inverter__casec_current_leading_voltage-1394.webp 1394w" sizes="(max-width: 1060px) 100vw, 1004px" width="1394" height="912" loading="lazy" decoding="async" alt="Case C waveforms, load current leading the output voltage">
-        <figcaption><span class="fig">FIG 06</span><span>Case C, 0.5 PF capacitive. Current leads voltage by about 60 degrees, confirming the leading condition. THD 1.22 %, fundamental 352.8 V peak.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 06</span><span>At 0.5 leading power factor, the current leads by about 60 degrees. The fundamental reaches 352.8 V peak with 1.22 % THD.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <h2>The five cases, side by side</h2>
-      <div class="tablewrap" tabindex="0" role="region" aria-label="Summary of the five validation cases">
+      <h2 id="five-simulated-load-cases" tabindex="-1">Five simulated load cases</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Inverter results by load case">
         <table class="dtable">
-          <caption class="u-visually-hidden">Summary of the five validation cases</caption>
+          <caption class="u-visually-hidden">Inverter results by load case</caption>
           <thead><tr><th scope="col">Case</th>
 <th scope="col">Load</th>
 <th scope="col">Fundamental peak</th>
@@ -143,30 +131,29 @@
           </tbody>
         </table>
       </div>
-      <p class="tnote">THD is quoted for the steady-state cases only. Cases D and E are transient runs, where an FFT of a non-stationary waveform would not mean anything, so they are read in the time domain instead.</p>
+      <p class="tnote">I read Cases D and E in the time domain. The THD values come from the steady-state cases.</p>
     </section>
     <section class="blk">
-      <h2>Cases D and E: the step transient</h2>
-      <p>For the transient pair I replaced the fixed modulating amplitude with a stepped one, Vm_step(t)·sin(ωm·t), stepping from zero to nominal at t = 20 ms. Case D runs into an effectively open output, modelled as 1 MΩ so the solver still has a path, drawing about 0.23 mA. Case E runs into the full resistive load.</p>
-      <p>The output sits at zero until the step, then rises to a steady sinusoid of about 325 to 330 V peak. In Case E the load current reaches roughly 18 to 19 A peak and stays in phase.</p>
-      <p>What I expected here was a large overshoot at no load and a smooth rise at full load, since the load resistance is the obvious damping path. That is not what happened: the two transients came out similar. The 5 Ω damping resistor added for Case B is doing the work in both, suppressing the LC resonance even with no load connected. The full-load case is still marginally better damped, because the load gives energy a second place to go. A fix aimed at one problem turned out to have solved another, which I would not have found without running the case.</p>
+      <h2 id="cases-d-and-e-under-a-step-input" tabindex="-1">Cases D and E under a step input</h2>
+      <p>At 20 ms I stepped the modulation amplitude from zero to nominal. A 1 MΩ resistance represented the open output in Case D and drew about 0.23 mA. Case E used the full resistive load.</p>
+      <p>Both outputs settled near 325 to 330 V peak. At full load the current stayed in phase and reached roughly 18 to 19 A peak. I expected more overshoot at no load, but the 5 Ω resistor damped the LC filter in both runs.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/inverter__cased_step_transient_no_load-1400.webp" srcset="assets/images/inverter__cased_step_transient_no_load-640.webp 640w, assets/images/inverter__cased_step_transient_no_load-960.webp 960w, assets/images/inverter__cased_step_transient_no_load-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="1104" loading="lazy" decoding="async" alt="Case D step transient at no load">
-        <figcaption><span class="fig">FIG 07</span><span>Case D, no load. Modulation amplitude steps from 0 to nominal at t = 20 ms and the output settles with the damped filter holding the resonance down.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 07</span><span>Case D at no load. The output settles after the step at 20 ms with the damped LC filter in place.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/inverter__casee_step_transient_full_load-1400.webp" srcset="assets/images/inverter__casee_step_transient_full_load-640.webp 640w, assets/images/inverter__casee_step_transient_full_load-960.webp 960w, assets/images/inverter__casee_step_transient_full_load-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="1105" loading="lazy" decoding="async" alt="Case E step transient at full load">
-        <figcaption><span class="fig">FIG 08</span><span>Case E, full resistive load, same step. Slightly better damped than Case D, and the load current rises in phase with the voltage.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 08</span><span>Case E repeats the step at full resistive load. Current rises in phase with the voltage.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>How the model is driven</h2>
-      <p>Every case is reproducible from one parameter script rather than from numbers typed into blocks. Change the spec at the top and the filter, the loads and the solver step all follow.</p>
+      <h2 id="shared-model-parameters" tabindex="-1">Shared model parameters</h2>
+      <p>The five Simulink models read their design and load values from the same MATLAB script. The excerpt shows how the filter, test loads and solver settings follow the design inputs.</p>
     </section>
     <section class="blk">
       <div class="codewrap">
         <div class="codehd"><b>SOURCE</b><span>project_params.m · MATLAB</span></div>
-<pre><span class="c">% Spec</span>
+<pre tabindex="0" role="region" aria-label="SOURCE"><span class="c">% Spec</span>
 Vrms_target = 230;        <span class="c">% V</span>
 fm          = 50;         <span class="c">% Hz</span>
 S_max       = 3000;       <span class="c">% VA</span>
@@ -195,35 +182,26 @@ tend = 10/fm;                       <span class="c">% 0.2 s, 10 fundamental peri
       </div>
     </section>
     <section class="blk">
-      <h2>Scope and limitations</h2>
+      <h2 id="limits-of-the-study" tabindex="-1">Limits of the study</h2>
       <ul class="limits">
-        <li>Simulation only. No prototype, no PCB, no laboratory measurement. Nothing here was built or measured on hardware.</li>
-        <li>No efficiency or thermal figure is published for this project. The report contains a first-order loss and junction-temperature hand calculation, but its switching-energy values are wrong and material loss terms are missing, so the numbers are not reliable even as estimates. The device-feasibility check is described; its numbers are not quoted.</li>
-        <li>Open-loop control only. Output RMS is a function of the load: it sags to 213.5 V under inductive loading and rises to 249.5 V under capacitive loading, because a fixed modulation index cannot see either. A practical unit would need closed-loop regulation.</li>
-        <li>Ideal-ish device models: no dead-time, no detailed gate-drive or EMI modelling.</li>
+        <li>Simulation only. I modelled the IGBT/diode bridge and compared waveforms and FFTs in Simulink.</li>
+        <li>No efficiency or thermal figure is published. I selected an IGBT class and checked device feasibility analytically. The original calculations used incorrect switching energies and omitted loss terms.</li>
+        <li>Open-loop control with a fixed modulation index. The steady-state voltage varied with the load.</li>
+        <li>The device models omit dead time, detailed gate drive and EMI.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
       <a href="index.html#work">&larr; All work</a>
-      <a href="fire-smoke-segmentation.html">Next: Fire and Smoke Semantic Segmentation &rarr;</a>
+      <a href="fire-smoke-segmentation.html">Next · Fire and Smoke Segmentation &rarr;</a>
     </nav>
   </div>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+</div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>

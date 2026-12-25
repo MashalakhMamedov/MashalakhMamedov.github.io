@@ -1,282 +1,93 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mashalakh Mamedov, Mechatronics MSc Candidate · Power Electronics and Model-Based Design</title>
-<meta name="description" content="Mechatronics MSc candidate working in power electronics, MATLAB and Simulink model-based design, control and robotics. Simulation-based case studies with sources and stated limitations.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mashalakh Mamedov · Mechatronics in Rome</title><meta name="description" content="Five engineering projects from Tbilisi and Rome, with the original build photos, simulations, code and notes on what went wrong.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/">
-
-<meta property="og:type" content="profile">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="Mashalakh Mamedov, Mechatronics MSc Candidate · Power Electronics and Model-Based Design">
-<meta property="og:description" content="Mechatronics MSc candidate working in power electronics, MATLAB and Simulink model-based design, control and robotics. Simulation-based case studies with sources and stated limitations.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mashalakh Mamedov, Mechatronics MSc Candidate">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mashalakh Mamedov, Mechatronics MSc Candidate · Power Electronics and Model-Based Design">
-<meta name="twitter:description" content="Mechatronics MSc candidate working in power electronics, MATLAB and Simulink model-based design, control and robotics. Simulation-based case studies with sources and stated limitations.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/og-card.png">
-<meta name="twitter:image:alt" content="Mashalakh Mamedov, Mechatronics MSc Candidate">
-
+<meta property="og:title" content="Mashalakh Mamedov · Mechatronics in Rome"><meta property="og:description" content="Five engineering projects from Tbilisi and Rome, with the original build photos, simulations, code and notes on what went wrong.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mashalakh Mamedov, mechatronics at Tor Vergata in Rome">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mashalakh Mamedov","url":"https://mashalakhmamedov.github.io/","description":"Five engineering projects from Tbilisi and Rome, with the original build photos, simulations, code and notes on what went wrong.","image":"https://mashalakhmamedov.github.io/assets/images/profile_mashalakh-800.webp","email":"mailto:mashalakh.mamedov1@gmail.com","sameAs":["https://www.linkedin.com/in/mashalakh/","https://github.com/MashalakhMamedov"],"homeLocation":{"@type":"Place","name":"Rome, Italy"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Rome Tor Vergata"}}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mashalakh Mamedov","jobTitle":"Mechatronics MSc Candidate","description":"Mechatronics MSc candidate working in power electronics, MATLAB and Simulink model-based design, control and robotics. Simulation-based case studies with sources and stated limitations.","url":"https://mashalakhmamedov.github.io/","email":"mailto:mashalakh.mamedov1@gmail.com","image":"https://mashalakhmamedov.github.io/assets/og-card.png","address":{"@type":"PostalAddress","addressLocality":"Rome","addressCountry":"IT"},"homeLocation":{"@type":"Place","name":"Rome, Italy"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Rome Tor Vergata","sameAs":"https://web.uniroma2.it/"},"knowsAbout":["MATLAB","Simulink","Simscape Electrical","Power electronics","Control systems","Robotics","Model-based design","System modelling","Autodesk Inventor","Semantic segmentation"],"seeks":{"@type":"Demand","name":"I’m based in Rome and available for internships, thesis placements and part-time or full-time work in Rome or remotely from Italy. Email is the fastest way to reach me."},"sameAs":["https://www.linkedin.com/in/mashalakh/","https://github.com/MashalakhMamedov"]}</script>
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="#work">Projects</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-home">
-<main class="wrap" id="main">
-
-  <section class="hero">
-    <div class="herotext">
-      <p class="hname">Mashalakh Mamedov</p>
-      <p class="eyebrow">Mechatronics MSc candidate · Tor Vergata, Rome</p>
-      <h1>I model converters and check what the numbers mean.</h1>
-      <p class="lede">I use MATLAB, Simulink and Inventor to model power converters and robots. I’m looking for an internship, thesis placement or engineering role in Rome or remotely from Italy.</p>
-      <div class="readings">
-        <a href="h-bridge-inverter.html"><strong>1.64 %</strong> output THD, 3 kVA inverter</a>
-        <a href="fire-smoke-segmentation.html"><strong>0.8507</strong> test F-measure, fire and smoke segmentation</a>
-        <a href="eco-driving-energy.html"><strong>9.7 %</strong> traction-energy saving, eco-driving</a>
-      </div>
-      <div class="btns"><a class="btn" href="#work">Selected projects</a>
-<a class="btn ghost" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Download CV</a>
-<a class="btn ghost" href="#contact">Contact</a></div>
-    </div>
-    <figure class="pfp">
-      <img src="assets/images/profile_mashalakh-800.webp" srcset="assets/images/profile_mashalakh-400.webp 400w, assets/images/profile_mashalakh-800.webp 800w" sizes="(max-width: 820px) 120px, 220px" width="800" height="800" loading="eager" decoding="async" alt="Mashalakh Mamedov">
-    </figure>
-  </section>
-
-  <svg class="wave" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 23H600" stroke="var(--rule)"/>
-    <path d="M0 23 Q37.5 -10 75 23 T150 23 T225 23 T300 23 T375 23 T450 23 T525 23 T600 23"
-      fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".7"/>
-  </svg>
-
-  <section class="sec" id="work">
-  <div class="sech"><span class="n">01</span><h2>Selected projects</h2><span class="rule"></span></div>
-    <p class="sechelp">Five projects. Each one opens with the result, then the method, the figures and the limits.</p>
-    <div class="projectgrid">
-
-    <article class="pcard">
-      <div class="cardbody">
-        <span class="rn">01</span>
-        <span class="rk">Power electronics · Simulation only</span>
-        <h3><a href="h-bridge-inverter.html">3 kVA Single-Phase H-Bridge Inverter</a></h3>
-        <p>400 V DC to 230 V RMS with unipolar SPWM, validated across a five-case matrix: three power factors and two step transients. The inductive case failed the specification, and fixing it is the part worth reading.</p>
-      </div>
-      <div class="cardresult">
-        <div class="rres">1.64 %<em>output THD at full load, unity PF, against a below-3 % requirement</em></div>
-        <div class="tools"><span class="tool">MATLAB</span>
-<span class="tool">Simulink</span>
-<span class="tool">Simscape Electrical</span></div>
-      </div>
-      <span class="more" aria-hidden="true">Read the case study &rarr;</span>
-    </article>
-
-    <article class="pcard">
-      <div class="cardbody">
-        <span class="rn">02</span>
-        <span class="rk">Computer vision · Deep learning</span>
-        <h3><a href="fire-smoke-segmentation.html">Fire and Smoke Semantic Segmentation</a></h3>
-        <p>A DeepLabv3+ network against a hand-crafted colour baseline, measured on identical data with an identical metric. I also found a faulty ground-truth label worth 4.48 percentage points of the test mean and kept it in the results.</p>
-      </div>
-      <div class="cardresult">
-        <div class="rres">0.8507 against 0.4421<em>mean test F-measure, network against classical baseline</em></div>
-        <div class="tools"><span class="tool">MATLAB</span>
-<span class="tool">DeepLabv3+</span>
-<span class="tool">ResNet-18</span></div>
-      </div>
-      <span class="more" aria-hidden="true">Read the case study &rarr;</span>
-    </article>
-
-    <article class="pcard">
-      <div class="cardbody">
-        <span class="rn">03</span>
-        <span class="rk">Robotics · CAD dynamics</span>
-        <h3><a href="robolatte-ur5e.html">RoboLatte, UR5e Dynamic Simulation</a></h3>
-        <p>Watch the UR5e follow the cup route, then compare the joint torques from my Inventor simulation with my teammate’s MATLAB results.</p>
-      </div>
-      <div class="cardresult">
-        <div class="rres">Joint 3 torque differed by a factor of about 12<em>At one second, MATLAB gave 18.05 N·m and Inventor gave 1.47 N·m.</em></div>
-        <div class="tools"><span class="tool">Autodesk Inventor</span>
-<span class="tool">Dynamic Simulation</span></div>
-      </div>
-      <span class="more" aria-hidden="true">Read the case study &rarr;</span>
-    </article>
-
-    <article class="pcard">
-      <div class="cardbody">
-        <span class="rn">04</span>
-        <span class="rk">Automotive · Energy modelling</span>
-        <h3><a href="eco-driving-energy.html">V2V-Inspired Eco-Driving Energy Analysis</a></h3>
-        <p>Does an anticipating speed profile actually cut traction energy on the same urban route? Answered with a longitudinal road-load model, built twice so the two implementations could be checked against each other.</p>
-      </div>
-      <div class="cardresult">
-        <div class="rres">9.7 %<em>traction-energy saving, 881.5 kJ down to 795.6 kJ</em></div>
-        <div class="tools"><span class="tool">MATLAB</span>
-<span class="tool">Simulink</span></div>
-      </div>
-      <span class="more" aria-hidden="true">Read the case study &rarr;</span>
-    </article>
-
-    <article class="pcard">
-      <div class="cardbody">
-        <span class="rn">05</span>
-        <span class="rk">Embedded · Hardware integration</span>
-        <h3><a href="mobile-manipulator.html">Remotely Controlled Robotic Manipulator</a></h3>
-        <p>For our BSc senior design project we integrated a commercial 4-axis arm with a 4WD platform, a 3D-printed gripper and a joystick over a 2.4 GHz radio link.</p>
-      </div>
-      <div class="cardresult">
-        <div class="rres">Four-person team<em>contributor, no individual task split was recorded</em></div>
-        <div class="tools"><span class="tool">Arduino / C++</span>
-<span class="tool">NRF24L01</span>
-<span class="tool">L298N</span></div>
-      </div>
-      <span class="more" aria-hidden="true">Read the case study &rarr;</span>
-    </article>
-    </div>
-  </section>
-
-  <section class="sec" id="about">
-  <div class="sech"><span class="n">02</span><h2>About</h2><span class="rule"></span></div>
-    <div class="about">
-      <p>I’m studying Mechatronics Engineering at Tor Vergata in Rome. During my BSc in Electrical and Electronics Engineering at Tbilisi State University, I built a motion detector using a Raspberry Pi running Linux.</p>
-      <p>An inverter I modelled in Simulink passed its voltage distortion target with a resistive load and failed with an inductive one. I traced the problem to resonance in the output filter. Adding damping helped with the inductive load, but also increased distortion in the original test.</p>
-      <p>Before university I spent nearly three years on a gas pipeline construction site, first helping with mechanical installation and interpreting for engineers and crews, then tracking materials. Later, annotating road scenes for autonomous driving got me interested in computer vision.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="skills">
-  <div class="sech"><span class="n">03</span><h2>What I use</h2><span class="rule"></span></div>
-    <p class="sechelp">Tools and methods from my projects, coursework and work experience.</p>
-    <div class="skillgrid">
-      <div class="sk"><h3>Modelling and simulation</h3><p>MATLAB · Simulink · Simscape Electrical · Autodesk Inventor Dynamic Simulation · parameterised models · solver selection · script-versus-model reconciliation</p></div>
-      <div class="sk"><h3>Power electronics</h3><p>H-bridge inverter design · unipolar SPWM · LC filter design and damping · FFT and THD analysis · power-factor load modelling</p></div>
-      <div class="sk"><h3>Robotics and automotive</h3><p>Forward and inverse kinematics · Denavit-Hartenberg modelling · trajectory planning · inverse dynamics · longitudinal vehicle dynamics · traction-energy modelling</p></div>
-      <div class="sk"><h3>Computer vision and data</h3><p>Semantic segmentation · DeepLabv3+ and ResNet-18 · transfer learning · COCO-to-mask preparation · F-measure evaluation · 2D and 3D annotation of driving imagery</p></div>
-      <div class="sk"><h3>Embedded and hardware</h3><p>Raspberry Pi running Linux · Arduino and C++ · NRF24L01 2.4 GHz · servo control · L298N motor drivers · 3D printing</p></div>
-      <div class="sk"><h3>Languages</h3><p>Turkish, Azerbaijani and Georgian native · English C1, EF SET 74/100 · Russian B1 · Italian A2</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="experience">
-  <div class="sech"><span class="n">04</span><h2>Experience</h2><span class="rule"></span></div>
-
-    <article class="job">
-      <div class="jw"><span class="jd">Jun 2024 to Oct 2024</span><span class="jl">Tbilisi, Georgia</span></div>
-      <div class="jb">
-        <h3>Data Annotation Specialist</h3>
-        <div class="jorg">ALLSTARSIT</div>
-        <ul><li>Annotated autonomous-driving imagery using a proprietary Linux-based annotation tool, covering 2D and 3D tasks for vehicles, pedestrians, traffic lights and road markings.</li>
-<li>Worked to predefined annotation policies with QA and team-lead review workflows for supervised perception datasets.</li>
-<li>Where my interest in computer vision started, and directly connected to the segmentation project above.</li></ul>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="jw"><span class="jd">Jul 2017 to Oct 2018</span><span class="jl">Gardabani, Georgia · on-site</span></div>
-      <div class="jb">
-        <h3>Warehouse Data Entry Clerk</h3>
-        <div class="jorg">Bechtel-Enka Joint Venture <span class="mut">· South Caucasus Pipeline Expansion</span></div>
-        <ul><li>Kept materials and component records for the same project, following the installation support role. Two years and nine months on site across both roles.</li>
-<li>Coordinated materials through a BP shutdown, working to a Bechtel representative on site.</li></ul>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="jw"><span class="jd">Feb 2016 to Jul 2017</span><span class="jl">Gardabani, Georgia · on-site</span></div>
-      <div class="jb">
-        <h3>Mechanical Installation Support Technician and Interpreter</h3>
-        <div class="jorg">Bechtel-Enka Joint Venture <span class="mut">· South Caucasus Pipeline Expansion</span></div>
-        <ul><li>Interpreted between international vendor teams, including Siemens, Solar Turbines and Ingersoll Rand, and ENKA teams on the South Caucasus Pipeline Expansion project.</li>
-<li>Followed technical drawings and schematics closely enough to convey vendor explanations accurately, without holding drawing responsibility.</li>
-<li>Assisted with hands-on mechanical installation work such as bolting.</li>
-<li>My first work experience. It built responsibility, clear communication in a technical environment and practical teamwork.</li></ul>
-      </div>
-    </article>
-    <div class="other">
-      <h3 class="mini">Alongside study</h3>
-      <div class="xp">
-        <div class="when">May 2025 to Dec 2026</div><div class="what"><strong>iGaming Customer Support Specialist</strong><span>RISK · remote, Rome</span></div>
-        <div class="when">Feb 2022 to Jun 2024</div><div class="what"><strong>Customer Service Specialist</strong><span>Majorel · Tbilisi, Georgia</span></div>
-      </div>
-      <p class="aslink"><a class="lnk" href="customer-support.html">Customer support in detail →</a></p>
-    </div>
-    <div class="other">
-      <h3 class="mini">Education and certification</h3>
-      <div class="xp">
-        <div class="when">Sep 2024 to expected 2027</div><div class="what"><strong>MSc, Mechatronics Engineering</strong><span class="org">University of Rome Tor Vergata · Rome, Italy</span><p class="edunote">Taught in English. Currently enrolled.</p>
-<p class="edunote">Selected coursework: Power Electronics and Electrical Drives · Robot Mechanics · Computer Vision · Integrated Sensors · VLSI Circuit and System Design.</p></div>
-        <div class="when">Sep 2019 to Jul 2023</div><div class="what"><strong>BSc, Electrical and Electronics Engineering</strong><span class="org">Ivane Javakhishvili Tbilisi State University · Tbilisi, Georgia</span><p class="edunote">Awarded July 2023.</p>
-<p class="edunote">Senior design project: the remotely controlled robotic manipulator on this site, built by a four-person team.</p></div>
-        <div class="when">Awarded 30 Jan 2025</div><div class="what"><strong>EF SET English Certificate, 74/100</strong><p class="edunote">Reading 75, Listening 72. Stated as C1 working proficiency. <a class="verify" href="https://cert.efset.org/j864h9" rel="noopener">Verify the certificate</a></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="contact">
-  <div class="sech"><span class="n">05</span><h2>Contact</h2><span class="rule"></span></div>
-    <div class="contact">
-      <div>
-        <p class="clede">I’m based in Rome and available for internships, thesis placements and part-time or full-time work in Rome or remotely from Italy. Email is the fastest way to reach me.</p>
-        <div class="btns"><a class="btn" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com</a>
-<a class="btn ghost" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Download CV (PDF)</a></div>
-      </div>
-      <dl class="cdet">
-      <div><dt>Based in</dt><dd>Rome, Italy</dd></div>
-      <div><dt>Email</dt><dd><a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com</a></dd></div>
-      <div><dt>Phone</dt><dd><a class="lnk" href="tel:+393447816935">+39 344 781 6935</a></dd></div>
-      <div><dt>LinkedIn</dt><dd><a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">linkedin.com/in/mashalakh</a></dd></div>
-      <div><dt>GitHub</dt><dd><a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">github.com/MashalakhMamedov</a></dd></div>
-      <div><dt>Work status</dt><dd>Italian student residence permit, renewal in progress <span class="mut">· Tor Vergata can arrange a curricular internship with the host company.</span></dd></div>
-      <div><dt>Studying</dt><dd>MSc Mechatronics Engineering, Tor Vergata <span class="mut">· Sept 2024 to expected 2027, taught in English</span></dd></div>
-      </dl>
-    </div>
-  </section>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="#work">Projects</a>
+ <a href="#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-home"><section class="frame intro engineering-intro">
+ <div class="opener">
+ <div class="tag role">Mechatronics <span>Rome, Italy</span></div>
+ <h1>Mashalakh<br>Mamedov<span>.</span></h1>
+ <p class="lead">I’m Mash. I study mechatronics at Tor Vergata in Rome. My team in Tbilisi put a robot arm on wheels. Starting the motors kept resetting the controller.</p>
+ <div class="actions"><a href="#work" class="button">Explore projects <svg class="arrow down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div>
+ </div>
+ <figure class="machine">
+ <div class="stage"><svg class="compass" aria-hidden="true" viewBox="0 0 600 540" fill="none" stroke="currentColor">
+<g opacity=".6"><circle cx="307" cy="262" r="212"/><circle cx="307" cy="262" r="242" stroke-dasharray="2 7"/><path transform="rotate(0,307,262)" d="M307 40v15"/><path transform="rotate(5,307,262)" d="M307 40v6"/><path transform="rotate(10,307,262)" d="M307 40v6"/><path transform="rotate(15,307,262)" d="M307 40v6"/><path transform="rotate(20,307,262)" d="M307 40v6"/><path transform="rotate(25,307,262)" d="M307 40v6"/><path transform="rotate(30,307,262)" d="M307 40v6"/><path transform="rotate(35,307,262)" d="M307 40v6"/><path transform="rotate(40,307,262)" d="M307 40v6"/><path transform="rotate(45,307,262)" d="M307 40v15"/><path transform="rotate(50,307,262)" d="M307 40v6"/><path transform="rotate(55,307,262)" d="M307 40v6"/><path transform="rotate(60,307,262)" d="M307 40v6"/><path transform="rotate(65,307,262)" d="M307 40v6"/><path transform="rotate(70,307,262)" d="M307 40v6"/><path transform="rotate(75,307,262)" d="M307 40v6"/><path transform="rotate(80,307,262)" d="M307 40v6"/><path transform="rotate(85,307,262)" d="M307 40v6"/><path transform="rotate(90,307,262)" d="M307 40v15"/><path transform="rotate(95,307,262)" d="M307 40v6"/><path transform="rotate(100,307,262)" d="M307 40v6"/><path transform="rotate(105,307,262)" d="M307 40v6"/><path transform="rotate(110,307,262)" d="M307 40v6"/><path transform="rotate(115,307,262)" d="M307 40v6"/><path transform="rotate(120,307,262)" d="M307 40v6"/><path transform="rotate(125,307,262)" d="M307 40v6"/><path transform="rotate(130,307,262)" d="M307 40v6"/><path transform="rotate(135,307,262)" d="M307 40v15"/><path transform="rotate(140,307,262)" d="M307 40v6"/><path transform="rotate(145,307,262)" d="M307 40v6"/><path transform="rotate(150,307,262)" d="M307 40v6"/><path transform="rotate(155,307,262)" d="M307 40v6"/><path transform="rotate(160,307,262)" d="M307 40v6"/><path transform="rotate(165,307,262)" d="M307 40v6"/><path transform="rotate(170,307,262)" d="M307 40v6"/><path transform="rotate(175,307,262)" d="M307 40v6"/><path transform="rotate(180,307,262)" d="M307 40v15"/><path transform="rotate(185,307,262)" d="M307 40v6"/><path transform="rotate(190,307,262)" d="M307 40v6"/><path transform="rotate(195,307,262)" d="M307 40v6"/><path transform="rotate(200,307,262)" d="M307 40v6"/><path transform="rotate(205,307,262)" d="M307 40v6"/><path transform="rotate(210,307,262)" d="M307 40v6"/><path transform="rotate(215,307,262)" d="M307 40v6"/><path transform="rotate(220,307,262)" d="M307 40v6"/><path transform="rotate(225,307,262)" d="M307 40v15"/><path transform="rotate(230,307,262)" d="M307 40v6"/><path transform="rotate(235,307,262)" d="M307 40v6"/><path transform="rotate(240,307,262)" d="M307 40v6"/><path transform="rotate(245,307,262)" d="M307 40v6"/><path transform="rotate(250,307,262)" d="M307 40v6"/><path transform="rotate(255,307,262)" d="M307 40v6"/><path transform="rotate(260,307,262)" d="M307 40v6"/><path transform="rotate(265,307,262)" d="M307 40v6"/><path transform="rotate(270,307,262)" d="M307 40v15"/><path transform="rotate(275,307,262)" d="M307 40v6"/><path transform="rotate(280,307,262)" d="M307 40v6"/><path transform="rotate(285,307,262)" d="M307 40v6"/><path transform="rotate(290,307,262)" d="M307 40v6"/><path transform="rotate(295,307,262)" d="M307 40v6"/><path transform="rotate(300,307,262)" d="M307 40v6"/><path transform="rotate(305,307,262)" d="M307 40v6"/><path transform="rotate(310,307,262)" d="M307 40v6"/><path transform="rotate(315,307,262)" d="M307 40v15"/><path transform="rotate(320,307,262)" d="M307 40v6"/><path transform="rotate(325,307,262)" d="M307 40v6"/><path transform="rotate(330,307,262)" d="M307 40v6"/><path transform="rotate(335,307,262)" d="M307 40v6"/><path transform="rotate(340,307,262)" d="M307 40v6"/><path transform="rotate(345,307,262)" d="M307 40v6"/><path transform="rotate(350,307,262)" d="M307 40v6"/><path transform="rotate(355,307,262)" d="M307 40v6"/></g>
+<path opacity=".6" stroke-dasharray="6 6" d="M6 262H592M307 12V519"/><path d="M14 28h20M24 18v20M567 28h20M577 18v20M14 506h20M24 496v20M567 506h20M577 496v20"/>
+<path class="accent" d="M90 264A217 217 0 0 1 232 58M524 262a217 217 0 0 1-153 207" stroke-width="2"/></svg>
+ <img class="engraving" src="assets/images/arm.webp" width="1060" height="1060" alt="Illustration of a robot arm with a gripper on a wheeled base" fetchpriority="high">
+ <img class="built" hidden src="assets/images/manipulator__assembled_system_multiview-960.webp" width="960" height="755" alt="Our team’s assembled mobile manipulator from several angles">
+ </div>
+ <figcaption><a href="mobile-manipulator.html">Mobile manipulator <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div class="toggle enhanced" role="group" aria-label="View of the robot" hidden><button data-view="draw" aria-pressed="true">Illustration</button><button data-view="real" aria-pressed="false">Build photos</button></div>
+ <noscript>Illustration · <a href="mobile-manipulator.html">See build photos</a></noscript></figcaption>
+ </figure>
+ </section>
+ <section class="power" id="work"><svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" class="traces" fill="none" stroke="currentColor" aria-hidden="true"><g transform="translate(0,0)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(11,11)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(22,22)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(33,33)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(44,44)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(55,55)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(66,66)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(77,77)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g><g transform="translate(88,88)"><path d="M-150 139H60L145 54H221L309-34M290 510V335L409 216H527L646 97"/><circle cx="145" cy="54" r="3"/><circle cx="409" cy="216" r="3"/><path d="M390 -100V52L265 177H180L88 270H-120"/></g></svg><div class="frame">
+ <div class="marker"><span>Selected projects</span><nav class="index" aria-label="All five projects"><a href="h-bridge-inverter.html">Inverter</a><a href="robolatte-ur5e.html">RoboLatte</a><a href="fire-smoke-segmentation.html">Vision</a><a href="eco-driving-energy.html">Eco-driving</a><a href="mobile-manipulator.html">Manipulator</a></nav></div>
+ <div class="experiment">
+ <div><p class="tag">H-bridge inverter</p><h2>Would you keep<br>the resistor?</h2>
+ <p>I added a 5 Ω resistor to the filter in my Simulink model. Voltage distortion fell under inductive load and rose under resistive load. The 3% limit applied to the resistive test.</p>
+ <a class="textlink" href="h-bridge-inverter.html">See the circuit and test results <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+ <div class="instrument">
+ <div class="metric-head"><span class="tag">Voltage THD</span>
+ <div class="toggle enhanced" role="group" aria-label="Compare loads" hidden><button aria-pressed="true" data-load="0">Inductive</button><button aria-pressed="false" data-load="1">Resistive</button></div></div>
+ <div aria-live="polite" aria-atomic="true"><div class="load-data" data-load-panel="0">
+ <h3>Inductive load <span>Power factor 0.5 lagging</span></h3>
+ <div class="bars"><span class="threshold">3% ref.</span>
+ <div class="result"><p>Without resistor<b>3.64%</b></p><div class="track"><div style="width:91%" class="high"></div></div></div><div class="result"><p>With 5 Ω<b>2.33%</b></p><div class="track"><div style="width:58.25%" class="low"></div></div></div></div>
+ <p class="outcome">Damping reduced the ringing. The 3% line shows the target for the resistive test.</p></div><div class="load-data" data-load-panel="1">
+ <h3>Resistive load <span>Unity power factor</span></h3>
+ <div class="bars"><span class="threshold">3% ref.</span>
+ <div class="result"><p>Without resistor<b>0.72%</b></p><div class="track"><div style="width:18%" class="low"></div></div></div><div class="result"><p>With 5 Ω<b>1.64%</b></p><div class="track"><div style="width:41%" class="low"></div></div></div></div>
+ <p class="outcome">Distortion more than doubled here. It still stayed below the limit.</p></div></div></div>
+ </div>
+ </div></section>
+ <section class="frame robot-film">
+ <figure><video aria-label="RoboLatte case study with on-screen explanations" controls muted playsinline preload="none" width="1920" height="1080" poster="assets/images/robolatte__simulation_poster-1000.webp"><source src="assets/media/2026-12-18_robolatte_case_study.mp4" type="video/mp4"></video><figcaption>RoboLatte · UR5e simulation <span>95 seconds · Silent</span></figcaption></figure>
+ <div><p class="tag">Robotics &amp; CAD</p><h2>How hard is the elbow working?</h2>
+ <p>One second into the simulation, my Inventor model gave 1.47 N·m at the elbow. My teammate’s MATLAB model gave 18.05 N·m. Three samples were enough to spot the gap. We still don’t know what caused it.</p>
+ <a class="textlink" href="robolatte-ur5e.html">Compare the two models <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+ </section>
+ <section class="frame more" aria-labelledby="more">
+ <h2 class="tag" id="more">More projects</h2>
+ <a class="line-item" href="fire-smoke-segmentation.html">
+ <div class="thumb seg"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(110 15)"><rect x="0" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="90" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="108" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="126" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="144" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="162" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="180" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="198" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="216" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="234" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="18" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="72" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="90" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="108" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="126" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="144" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="162" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="180" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="198" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="216" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="234" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="36" y="0" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="18" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="36" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="54" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="72" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="90" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="108" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="126" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="144" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="162" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="180" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="198" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="216" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="234" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="252" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="270" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="54" y="0" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="18" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="36" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="54" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="72" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="90" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="108" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="126" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="144" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="54" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="54" y="198" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="216" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="234" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="252" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="270" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="72" y="0" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="18" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="36" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="54" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="72" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="90" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="108" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="198" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="216" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="234" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="252" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="270" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="90" y="0" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="18" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="36" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="54" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="72" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="90" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="90" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="252" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="270" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="108" y="0" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="18" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="36" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="54" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="72" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="252" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="270" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="126" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="144" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="108" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="216" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="162" y="0" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="18" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="36" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="252" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="270" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="180" y="0" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="18" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="36" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="252" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="270" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="198" y="0" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="18" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="36" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="198" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="252" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="270" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="216" y="0" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="18" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="36" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="54" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="72" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="90" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="252" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="270" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="234" y="0" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="18" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="36" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="54" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="72" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="90" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="234" y="126" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="144" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="162" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="180" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="198" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="234" y="234" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="252" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="270" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="252" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="90" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="108" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="126" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="144" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="162" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="180" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="198" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="216" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="234" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="270" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="72" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="90" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="108" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="126" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="144" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="162" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="180" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="198" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="216" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="234" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><path d="M0 45V0h45m195 0h45v45m0 195v45h-45M45 285H0v-45" stroke-width="3"/><path class="accent" stroke-width="2" d="M-50 144h385"/></g></svg></div>
+ <div><p class="tag">Computer vision</p><h3>Fire and smoke segmentation</h3></div><p>There was fire in the photograph. The reference mask was empty. How do you score a prediction against that?</p><svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="line-item" href="eco-driving-energy.html">
+ <div class="thumb eco"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="2.2"><path d="M-35 72 C145 87,146 355,276 188S414 13,570 170" /><path d="M-35 94 C145 110,146 357,276 205S414 42,570 193" /><path d="M-35 116 C145 133,146 359,276 222S414 71,570 216" class="accent" stroke-width="6"/><path d="M-35 138 C145 156,146 361,276 239S414 100,570 239" /><path d="M-35 160 C145 179,146 363,276 256S414 129,570 262" stroke-dasharray="10 10"/><path d="M-35 182 C145 202,146 365,276 273S414 158,570 285" /><g class="accent"><circle cx="276" cy="222" r="10"/><circle cx="276" cy="222" r="4" fill="currentColor" stroke="none"/><circle cx="79" cy="167" r="10"/></g> </g></svg></div>
+ <div><p class="tag">Vehicle modelling</p><h3>The cost of a gentler drive</h3></div><p>The second run used 9.7% less traction energy on the same route. How much longer did it take?</p><svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="line-item" href="mobile-manipulator.html">
+ <div class="thumb man"><img loading="lazy" src="assets/images/manipulator__3d_printed_gripper-552.webp" width="552" height="668" alt="Detail of the 3D-printed gripper"></div>
+ <div><p class="tag">Hardware</p><h3>One controller for the arm and wheels</h3></div><p>We built the chassis and printed a gripper to fit a commercial arm. The wiring diagram shows why it took two batteries.</p><svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </section>
+ <section class="bio" id="about"><div class="frame about">
+ <figure><img loading="lazy" width="800" height="800" alt="Mashalakh Mamedov" src="assets/images/profile_mashalakh-800.webp" srcset="assets/images/profile_mashalakh-400.webp 400w, assets/images/profile_mashalakh-800.webp 800w" sizes="(max-width:760px) 72vw, 35vw"></figure>
+ <div class="prose"><p class="tag">About me</p><h2>From Georgia to Rome</h2>
+ <p id="experience">Before university, I worked on a pipeline construction site in Georgia. Part of my job was interpreting between engineers and installation crews. A few years later, I was labelling road scenes for autonomous driving. That’s where I got interested in computer vision.</p>
+ <p id="skills">My electronics degree in Tbilisi included a motion detector I built with a Raspberry Pi running Linux. At Tor Vergata, most of my work starts with a model. I still like the part where I have to explain why it behaved the way it did.</p>
+ <p class="languages">I speak Georgian, Azerbaijani and Turkish natively. English C1 · Russian B1 · Italian A2 (self-assessed).</p>
+ </div></div></section></div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>

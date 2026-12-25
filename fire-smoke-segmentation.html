@@ -1,102 +1,82 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fire and Smoke Segmentation: DeepLabv3+ against a Colour Baseline · Mashalakh Mamedov</title>
-<meta name="description" content="Case study: DeepLabv3+ transfer learning benchmarked against a classical colour baseline for fire and smoke segmentation in MATLAB. 0.8507 mean test F-measure against 0.4421, plus a faulty reference mask found by auditing the labels.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire and Smoke Segmentation with DeepLabv3+ · Mashalakh Mamedov</title><meta name="description" content="I compared DeepLabv3+ with a colour and morphology baseline in MATLAB and traced an evaluation failure to an image with visible fire and an empty reference mask.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/fire-smoke-segmentation.html">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="Fire and Smoke Segmentation: DeepLabv3+ against a Colour Baseline · Mashalakh Mamedov">
-<meta property="og:description" content="Case study: DeepLabv3+ transfer learning benchmarked against a classical colour baseline for fire and smoke segmentation in MATLAB. 0.8507 mean test F-measure against 0.4421, plus a faulty reference mask found by auditing the labels.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/fire-smoke-segmentation.html">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/segmentation__best_network_prediction_fm0p964-1400.webp">
-<meta property="og:image:width" content="1400">
-<meta property="og:image:height" content="843">
-<meta property="og:image:alt" content="Fire and Smoke Semantic Segmentation: Computer vision · Deep learning">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Fire and Smoke Segmentation: DeepLabv3+ against a Colour Baseline · Mashalakh Mamedov">
-<meta name="twitter:description" content="Case study: DeepLabv3+ transfer learning benchmarked against a classical colour baseline for fire and smoke segmentation in MATLAB. 0.8507 mean test F-measure against 0.4421, plus a faulty reference mask found by auditing the labels.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/segmentation__best_network_prediction_fm0p964-1400.webp">
-<meta name="twitter:image:alt" content="Fire and Smoke Semantic Segmentation: Computer vision · Deep learning">
+<meta property="og:title" content="Fire and Smoke Segmentation with DeepLabv3+ · Mashalakh Mamedov"><meta property="og:description" content="I compared DeepLabv3+ with a colour and morphology baseline in MATLAB and traced an evaluation failure to an image with visible fire and an empty reference mask.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/fire-smoke-segmentation.html"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/segmentation__best_network_prediction_fm0p964-1400.webp">
+<meta property="og:image:width" content="1400"><meta property="og:image:height" content="843"><meta property="og:image:alt" content="Fire and Smoke Segmentation with DeepLabv3+ · Mashalakh Mamedov">
+<meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/segmentation__best_network_prediction_fm0p964-1400.webp">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="case seg">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-seg">
-<main class="wrap" id="main">
-
-  <a class="back" href="index.html#work">&larr; All work</a>
-
-  <div class="phead">
-    <p class="pk">02 · Computer vision · Deep learning</p>
-    <h1>Fire and Smoke Semantic Segmentation</h1>
-    <p class="lede">Label every pixel as fire or smoke against background two different ways, then compare them on identical data with an identical metric. The point of the project is the controlled comparison, not either method on its own.</p>
-    <dl class="meta">
-      <div><dt>Course</dt><dd>MSc Computer Vision</dd></div>
-      <div><dt>Date</dt><dd>June to July 2026</dd></div>
-      <div><dt>Team</dt><dd>Two-person. I owned the deep-learning workstream</dd></div>
-      <div><dt>Nature</dt><dd>Offline research code</dd></div>
-    </dl>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="index.html#work">Projects</a>
+ <a href="index.html#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-seg"><div class="case-hero seg">
+    <div class="frame">
+      <a class="back" href="index.html#work">← All projects</a>
+      <div class="case-grid">
+        <div class="phead">
+          <p class="pk">02 · Computer vision · Deep learning</p>
+          <h1>Fire and Smoke Segmentation</h1>
+          <p class="lede">My MATLAB evaluation returned NaN on its first pass. Fixing the scoring formula let me finish the comparison, and tracing the image that triggered it exposed an empty reference mask with visible fire.</p>
+        </div>
+        <div class="case-art"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(110 15)"><rect x="0" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="90" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="108" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="126" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="144" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="162" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="180" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="198" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="216" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="234" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="0" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="18" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="72" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="90" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="108" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="126" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="144" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="162" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="180" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="198" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="216" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="234" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="18" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="36" y="0" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="18" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="36" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="54" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="72" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="90" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="108" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="126" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="144" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="162" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="180" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="198" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="216" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="234" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="252" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="36" y="270" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="54" y="0" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="18" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="36" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="54" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="72" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="90" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="108" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="126" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="144" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="54" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="54" y="198" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="216" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="234" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="252" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="54" y="270" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="72" y="0" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="18" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="36" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="54" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="72" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="90" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="108" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="72" y="198" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="216" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="234" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="252" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="72" y="270" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="90" y="0" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="18" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="36" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="54" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="72" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="90" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="90" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="90" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="252" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="90" y="270" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="108" y="0" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="18" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="36" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="54" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="72" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="108" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="108" y="252" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="108" y="270" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="126" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="126" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="126" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="126" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="144" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="108" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="216" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="144" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="144" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="144" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="162" y="0" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="18" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="36" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="162" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="162" y="252" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="162" y="270" width="15" height="15" fill="currentColor" opacity="0.188" stroke="none"/><rect x="180" y="0" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="18" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="36" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="126" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="144" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="180" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="198" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="180" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="180" y="252" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="180" y="270" width="15" height="15" fill="currentColor" opacity="0.096" stroke="none"/><rect x="198" y="0" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="18" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="36" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="198" y="54" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="72" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="90" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="162" width="15" height="15" fill="var(--ink)" opacity="1" stroke="none"/><rect x="198" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="252" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="198" y="270" width="15" height="15" fill="currentColor" opacity="0.16499999999999998" stroke="none"/><rect x="216" y="0" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="18" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="36" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="54" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="72" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="90" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="126" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="144" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="162" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="180" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="198" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="234" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="216" y="252" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="216" y="270" width="15" height="15" fill="currentColor" opacity="0.07300000000000001" stroke="none"/><rect x="234" y="0" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="18" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="36" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="54" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="72" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="90" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="108" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="234" y="126" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="144" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="162" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="180" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="198" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="216" width="15" height="15" fill="var(--spot)" opacity="1" stroke="none"/><rect x="234" y="234" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="252" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="234" y="270" width="15" height="15" fill="currentColor" opacity="0.14200000000000002" stroke="none"/><rect x="252" y="0" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="18" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="36" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="54" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="72" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="90" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="108" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="126" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="144" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="162" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="180" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="198" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="216" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="234" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="252" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="252" y="270" width="15" height="15" fill="currentColor" opacity="0.05" stroke="none"/><rect x="270" y="0" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="18" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="36" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="54" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="72" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="90" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="108" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="126" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="144" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="162" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="180" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="198" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="216" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="234" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="252" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><rect x="270" y="270" width="15" height="15" fill="currentColor" opacity="0.11900000000000001" stroke="none"/><path d="M0 45V0h45m195 0h45v45m0 195v45h-45M45 285H0v-45" stroke-width="3"/><path class="accent" stroke-width="2" d="M-50 144h385"/></g></svg></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>MSc Computer Vision</dd></div>
+        <div><dt>Date</dt><dd>June to July 2026</dd></div>
+        <div><dt>Team</dt><dd>Two people. I trained the network.</dd></div>
+        <div><dt>Nature</dt><dd>Offline research code</dd></div>
+      </dl>
+      <details class="contents">
+    <summary>Jump to a section</summary>
+    <nav aria-label="Case study contents"><a href="#from-polygons-to-masks">From polygons to masks</a>
+<a href="#a-shared-test-set">A shared test set</a>
+<a href="#training-the-network-in-matlab">Training the network in MATLAB</a>
+<a href="#when-f-measure-returned-nan">When F-measure returned NaN</a>
+<a href="#visible-fire-and-an-empty-label">Visible fire and an empty label</a>
+<a href="#reading-the-archived-results">Reading the archived results</a>
+<a href="#limits-of-the-study">Limits of the study</a></nav>
+  </details>
+    </div>
   </div>
 
   <div class="pbody">
     <section class="blk">
       <figure class="hfig"><img src="assets/images/segmentation__best_network_prediction_fm0p964-1400.webp" srcset="assets/images/segmentation__best_network_prediction_fm0p964-640.webp 640w, assets/images/segmentation__best_network_prediction_fm0p964-960.webp 960w, assets/images/segmentation__best_network_prediction_fm0p964-1400.webp 1400w" sizes="(max-width: 1060px) 100vw, 1004px" width="1400" height="843" loading="eager" decoding="async" alt="Best network prediction against ground truth">
-        <figcaption><span class="fig">FIG 01</span><span>Best network prediction on the held-out test set, F-measure 0.964, against the ground-truth mask. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
+        <figcaption><span class="fig">FIG 01</span><span>The highest-scoring network prediction on the test set reached an F-measure of 0.964. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
     </section>
     <section class="blk">
-      <div class="callout"><p class="lab">Headline result</p>
-        <p>Mean test F-measure <span class="mono reading">0.8507</span> for the network against <span class="mono reading">0.4421</span> for the classical baseline on identical data. Roughly double. Median network F-measure on test was <span class="mono reading">0.913</span>.</p></div>
+      <div class="callout"><p class="lab">Results on the same test split</p>
+        <p>The network had a mean F-measure of 0.8507 and a median of 0.913. My teammate’s colour and morphology baseline had a mean of 0.4421.</p></div>
     </section>
     <section class="blk">
-      <h2>What the project was given</h2>
-      <p>The dataset arrived as a Roboflow COCO segmentation export: 201 images, already 256 by 256, which is exactly the network input size, so nothing had to be rescaled. The export carries polygon annotations and no mask image files at all, which is why the first piece of work was recovering binary masks from polygon coordinates.</p>
-      <p>The split was 141 training, 40 validation and 20 test images, and the course protocol was train and test only. The team boundary was set at the start: my teammate owned the classical colour-threshold and morphology track, I owned the deep-learning track, and both of us were examined on both.</p>
+      <h2 id="from-polygons-to-masks" tabindex="-1">From polygons to masks</h2>
+      <p>Roboflow supplied 201 images at 256 by 256 pixels with polygons in a COCO export. I turned the polygons into binary masks and used the images at their original size.</p>
+      <p>The dataset had 141 training, 40 validation and 20 test images. The coursework used the training and test splits.</p>
     </section>
     <section class="blk">
-      <h2>What the goal was</h2>
-      <p>Solve one binary segmentation task two ways and benchmark them head to head on identical data with an identical metric. The comparison is the deliverable; neither method on its own is.</p>
-      <p>There was no numeric acceptance threshold. The course set no target F-measure, so the result below has no pass mark to be read against, only the other method.</p>
+      <h2 id="a-shared-test-set" tabindex="-1">A shared test set</h2>
+      <p>We compared pixel-level fire and smoke masks on the same held-out images using the same scoring code. My teammate built the classical method using colour thresholds and morphology.</p>
     </section>
     <section class="blk">
-      <h2>What I did</h2>
-      <p>I owned the deep-learning workstream end to end: the dataset pipeline that recovers binary masks from COCO polygon annotations, network setup and training, inference and evaluation on the held-out test set, the results scripts and comparison figures, the live demo driven in front of the professor, and the label-quality investigation below.</p>
-      <p>DeepLabv3+ on a ResNet-18 backbone, transfer learning, inverse-frequency class weighting, across a 141 / 40 / 20 split.</p>
-      <p><b>My teammate built the classical colour-threshold and morphology baseline.</b> It is his work and it is the thing my network is measured against.</p>
+      <h2 id="training-the-network-in-matlab" tabindex="-1">Training the network in MATLAB</h2>
+      <p>I fine-tuned DeepLabv3+ with a ResNet-18 backbone and built the scripts for inference, scoring and the comparison figures. I also ran the course demo.</p>
+      <p>Training pixel accuracy was around 95 % while the network still missed small fires. Most pixels were background. I weighted the loss by inverse class frequency and used F-measure to compare the test predictions.</p>
     </section>
     <section class="blk">
       <div class="codewrap">
         <div class="codehd"><b>SOURCE</b><span>coco_to_masks.m · recovering masks from polygon annotations</span></div>
-<pre>seg = anns(a).segmentation;
+<pre tabindex="0" role="region" aria-label="SOURCE">seg = anns(a).segmentation;
 <span class="c">% jsondecode: numeric vector if one polygon, cell array if several</span>
 if isnumeric(seg); seg = {seg(:)'}; end
 for pp = 1 : length(seg)
@@ -110,7 +90,7 @@ end</pre>
     <section class="blk">
       <div class="codewrap">
         <div class="codehd"><b>SOURCE</b><span>step2_train_semantic.m · class balancing</span></div>
-<pre>lgraph = deeplabv3plusLayers(imageSize, numClasses, <span class="k">&quot;resnet18&quot;</span>);
+<pre tabindex="0" role="region" aria-label="SOURCE">lgraph = deeplabv3plusLayers(imageSize, numClasses, <span class="k">&quot;resnet18&quot;</span>);
 
 <span class="c">% class balancing between background and foreground</span>
 tbl          = countEachLabel(pximds);
@@ -123,67 +103,50 @@ lgraph  = replaceLayer(lgraph,<span class="k">&quot;classification&quot;</span>,
       </div>
     </section>
     <section class="blk">
-      <h2>What went wrong, and the fix</h2>
-      <p>Two things, and the second one turned out to matter more than the network.</p>
-      <p>The first was class imbalance. Fire and smoke occupy a small fraction of the pixels, so training pixel accuracy sat around 95 % while the network was still missing small fires. Accuracy was measuring the background. I weighted the loss by inverse class frequency and reported F-measure rather than accuracy, which is the metric that actually moves when a small fire is missed.</p>
-      <p>The second was the metric itself, before the results were. The first evaluation run returned a mean F-measure of NaN. A test image with zero true positives makes the composed formula evaluate 0/0, and one NaN silently poisons the mean across the whole test set. I replaced the composition with the direct F-measure expression and wrote explicit conventions for the degenerate cases: two empty masks score 1, and a miss or a false alarm against an empty counterpart scores 0.</p>
-      <p>Neither fix carried a recorded trade-off.</p>
+      <h2 id="when-f-measure-returned-nan" tabindex="-1">When F-measure returned NaN</h2>
+      <p>A test image with zero true positives produced a 0/0 in the original scoring formula, and its NaN propagated into the mean. I switched to the direct F-measure formula and handled empty masks explicitly. Two empty masks score 1. A miss or false alarm against an empty mask scores 0.</p>
     </section>
     <section class="blk">
-      <h2>The finding I kept in the results</h2>
-      <p>Chasing that NaN led somewhere more useful than the metric. The image behind it visibly contains fire but carries no annotations at all in the source JSON, so its reference mask is empty and both methods correctly score zero against it.</p>
-      <p>That single faulty ground truth is worth about <span class="mono reading">4.48 percentage points</span> of the test mean under an exclusion counterfactual. I kept it in the results and reported it as a data-quality finding rather than dropping the image.</p>
+      <h2 id="visible-fire-and-an-empty-label" tabindex="-1">Visible fire and an empty label</h2>
+      <p>I opened the image and checked its entry in the source JSON. It contained visible fire, but the export supplied no annotation, so the reference mask was empty.</p>
+      <p>I left the image and its original label in the reported test results. As a sensitivity check, I calculated what would happen if I excluded it. The network mean would rise by about 4.48 percentage points.</p>
     </section>
     <section class="blk">
       <figure class="hfig"><img src="assets/images/segmentation__faulty_ground_truth_image0003-1400.webp" srcset="assets/images/segmentation__faulty_ground_truth_image0003-640.webp 640w, assets/images/segmentation__faulty_ground_truth_image0003-960.webp 960w, assets/images/segmentation__faulty_ground_truth_image0003-1400.webp 1400w" sizes="(max-width: 1060px) 100vw, 1004px" width="1400" height="843" loading="lazy" decoding="async" alt="Test image showing visible fire beside its empty reference mask">
-        <figcaption><span class="fig">FIG 02</span><span>The faulty label. Visible fire in the image, an empty reference mask beside it, and therefore a score of zero for any method that finds the fire correctly. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
+        <figcaption><span class="fig">FIG 02</span><span>This test image shows fire. Its empty reference mask means a prediction that marks those fire pixels scores zero. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/segmentation__fm_boxplot_network_vs_classical-1400.webp" srcset="assets/images/segmentation__fm_boxplot_network_vs_classical-640.webp 640w, assets/images/segmentation__fm_boxplot_network_vs_classical-960.webp 960w, assets/images/segmentation__fm_boxplot_network_vs_classical-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="843" loading="lazy" decoding="async" alt="F-measure boxplot, network against classical">
-        <figcaption><span class="fig">FIG 03</span><span>F-measure distribution, network against classical baseline.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 03</span><span>The distribution of per-image F-measures for the network and the classical baseline.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/segmentation__classical_baseline_smoke_failure-1400.webp" srcset="assets/images/segmentation__classical_baseline_smoke_failure-640.webp 640w, assets/images/segmentation__classical_baseline_smoke_failure-960.webp 960w, assets/images/segmentation__classical_baseline_smoke_failure-1400.webp 1400w" sizes="(max-width: 880px) 100vw, 487px" width="1400" height="843" loading="lazy" decoding="async" alt="Classical baseline failing on smoke">
-        <figcaption><span class="fig">FIG 04</span><span>Where the gap is widest: a colour rule cannot separate grey smoke from sky or background. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
+        <figcaption><span class="fig">FIG 04</span><span>In this example, the colour rule misses grey smoke against the sky and background. <span class="figcredit">Derived from the Roboflow "Fire and Smoke Segmentation" dataset, <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</span></span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>What was not overcome</h2>
-      <p>The naming of the two secondary evaluation columns is unresolved. Two project documents disagree about which column is which, so F-measure is the only metric quoted anywhere on this page.</p>
-      <p>The faulty label was reported, not repaired. It stayed in the test set, which is why the headline mean is the lower number.</p>
-      <p>The archive is a results package, not a runnable project, so the metrics cannot be regenerated from what was preserved.</p>
+      <h2 id="reading-the-archived-results" tabindex="-1">Reading the archived results</h2>
+      <p>F-measure is the only metric I quote because the project documents label the two secondary evaluation columns inconsistently. The saved results are from the course run. I have yet to verify a fresh MATLAB run from the archived files.</p>
     </section>
     <section class="blk">
-      <h2>Scope and limitations</h2>
+      <h2 id="limits-of-the-study" tabindex="-1">Limits of the study</h2>
       <ul class="limits">
-        <li>Small dataset: 141 training images and only 20 test images. Single-image effects move the mean noticeably, which is exactly what the 4.48 pp finding demonstrates.</li>
-        <li>The 40-image validation split was never used. The course protocol was train/test only, so there are no validation curves and no in-training overfitting detection.</li>
-        <li>Offline only. No deployment, no real-time inference, no video, no production validation.</li>
-        <li>F-measure is the only metric quoted here. The precision/recall column naming is inconsistent between two source documents, so those values are deliberately withheld.</li>
-        <li>The archived package is a results archive, not a runnable project. The MATLAB scripts are included, but the 201 source images, the processed dataset, the trained network and the result MAT files are not, so the reported metrics cannot be re-executed from this archive as delivered.</li>
-        <li>The fire-versus-smoke sub-classification step is an unvalidated heuristic.</li>
+        <li>Small dataset with 141 training images and 20 test images. A single annotation can move the test mean.</li>
+        <li>The 40-image validation split was unused, leaving no validation curves to track overfitting during training.</li>
+        <li>The comparison covers offline still images. The separate fire-versus-smoke classification step remains an unvalidated heuristic.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
       <a href="h-bridge-inverter.html">&larr; 3 kVA Single-Phase H-Bridge Inverter</a>
-      <a href="robolatte-ur5e.html">Next: RoboLatte, UR5e Dynamic Simulation &rarr;</a>
+      <a href="robolatte-ur5e.html">Next · RoboLatte UR5e Simulation &rarr;</a>
     </nav>
   </div>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+<p class="frame credit">Segmentation overlays use images from Roboflow’s “Fire and Smoke Segmentation” dataset. <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p></div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>

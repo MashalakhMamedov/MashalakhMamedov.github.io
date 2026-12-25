@@ -1,160 +1,126 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remotely Controlled Robotic Manipulator: Arduino Integration · Mashalakh Mamedov</title>
-<meta name="description" content="Case study: a four-person BSc senior-design project integrating a commercial 4-axis arm onto a self-built 4WD Arduino platform over a 2.4 GHz link, including the supply-sag diagnosis fixed by splitting the power domains.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotely Controlled Robotic Manipulator with Arduino · Mashalakh Mamedov</title><meta name="description" content="A four-person senior-design team built and troubleshot an Arduino-controlled 4WD platform with a commercial arm, a custom gripper and a handheld radio controller.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/mobile-manipulator.html">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="Remotely Controlled Robotic Manipulator: Arduino Integration · Mashalakh Mamedov">
-<meta property="og:description" content="Case study: a four-person BSc senior-design project integrating a commercial 4-axis arm onto a self-built 4WD Arduino platform over a 2.4 GHz link, including the supply-sag diagnosis fixed by splitting the power domains.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/mobile-manipulator.html">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/manipulator__assembled_system_multiview-1251.webp">
-<meta property="og:image:width" content="1251">
-<meta property="og:image:height" content="984">
-<meta property="og:image:alt" content="Remotely Controlled Robotic Manipulator: Embedded · Hardware integration">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Remotely Controlled Robotic Manipulator: Arduino Integration · Mashalakh Mamedov">
-<meta name="twitter:description" content="Case study: a four-person BSc senior-design project integrating a commercial 4-axis arm onto a self-built 4WD Arduino platform over a 2.4 GHz link, including the supply-sag diagnosis fixed by splitting the power domains.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/manipulator__assembled_system_multiview-1251.webp">
-<meta name="twitter:image:alt" content="Remotely Controlled Robotic Manipulator: Embedded · Hardware integration">
+<meta property="og:title" content="Remotely Controlled Robotic Manipulator with Arduino · Mashalakh Mamedov"><meta property="og:description" content="A four-person senior-design team built and troubleshot an Arduino-controlled 4WD platform with a commercial arm, a custom gripper and a handheld radio controller.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/mobile-manipulator.html"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/manipulator__assembled_system_multiview-1251.webp">
+<meta property="og:image:width" content="1251"><meta property="og:image:height" content="984"><meta property="og:image:alt" content="Remotely Controlled Robotic Manipulator with Arduino · Mashalakh Mamedov">
+<meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/manipulator__assembled_system_multiview-1251.webp">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="case man">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-man">
-<main class="wrap" id="main">
-
-  <a class="back" href="index.html#work">&larr; All work</a>
-
-  <div class="phead">
-    <p class="pk">05 · Embedded · Hardware integration</p>
-    <h1>Remotely Controlled Robotic Manipulator</h1>
-    <p class="lede">BSc senior design. Integrate a commercial 4-axis desktop arm with a self-built 4WD mobile platform into one system an operator drives wirelessly by joystick, with a 3D-printed gripper as the end effector.</p>
-    <dl class="meta">
-      <div><dt>Course</dt><dd>BSc Senior Design Project</dd></div>
-      <div><dt>Date</dt><dd>2023</dd></div>
-      <div><dt>Team</dt><dd>Four-person team</dd></div>
-      <div><dt>Nature</dt><dd>Physical hardware</dd></div>
-    </dl>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="index.html#work">Projects</a>
+ <a href="index.html#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-man"><div class="case-hero man">
+    <div class="frame">
+      <a class="back" href="index.html#work">← All projects</a>
+      <div class="case-grid">
+        <div class="phead">
+          <p class="pk">05 · Embedded · Hardware integration</p>
+          <h1>Remotely Controlled Robotic Manipulator</h1>
+          <p class="lede">Our senior-design team mounted a desktop arm on a mobile platform and drove both from a handheld controller. When the drive motors started pulling current, the Arduino began to reset.</p>
+        </div>
+        <div class="case-art"><img src="assets/images/arm.webp" width="1060" height="1060" alt="Illustration of the mobile manipulator"></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>BSc Senior Design Project</dd></div>
+        <div><dt>Date</dt><dd>2023</dd></div>
+        <div><dt>Team</dt><dd>Four-person team</dd></div>
+        <div><dt>Nature</dt><dd>Physical hardware</dd></div>
+      </dl>
+      <details class="contents">
+    <summary>Jump to a section</summary>
+    <nav aria-label="Case study contents"><a href="#the-arm-and-mobile-base">The arm and mobile base</a>
+<a href="#testing-one-subsystem-at-a-time">Testing one subsystem at a time</a>
+<a href="#radio-and-gripper-decisions">Radio and gripper decisions</a>
+<a href="#why-the-arduino-reset">Why the Arduino reset</a>
+<a href="#the-integrated-demonstration">The integrated demonstration</a>
+<a href="#what-the-report-records">What the report records</a>
+<a href="#limits-of-the-demonstration">Limits of the demonstration</a></nav>
+  </details>
+    </div>
   </div>
 
   <div class="pbody">
     <section class="blk">
       <figure class="hfig"><img src="assets/images/manipulator__assembled_system_multiview-1251.webp" srcset="assets/images/manipulator__assembled_system_multiview-640.webp 640w, assets/images/manipulator__assembled_system_multiview-960.webp 960w, assets/images/manipulator__assembled_system_multiview-1251.webp 1251w" sizes="(max-width: 1060px) 100vw, 1004px" width="1251" height="984" loading="eager" decoding="async" alt="Assembled mobile manipulator, several views">
-        <figcaption><span class="fig">FIG 01</span><span>The assembled system: a commercial 4-axis arm on a self-built 4WD platform with a 3D-printed gripper.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 01</span><span>Our assembled system with the commercial 4-axis arm, the 4WD platform and our printed gripper.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <div class="callout"><p class="lab">What I claim, and what I do not</p>
-        <p>I contributed across the Arduino control software in C++, system integration and troubleshooting, and to the technical report. The four-way task split was never documented, so everything on this page is described as team work.</p></div>
+      <div class="callout"><p class="lab">My contribution</p>
+        <p>I worked on the Arduino C++ control software, integration, troubleshooting and the technical report. The four-person team shared the work and left no individual task record.</p></div>
     </section>
     <section class="blk">
-      <h2>What the project was given</h2>
-      <p>Four people, one semester, at Tbilisi State University in 2023. The brief was to put a commercial 4-axis desktop arm onto a self-built 4WD platform and make the whole thing drivable by a single operator over a wireless link.</p>
-      <p>The arm was a purchased commercial unit and stayed that way. The platform, the drive electronics, the control software and the gripper are the team's work. The parts on the bench were an Arduino Uno at the transmitter and an Arduino Mega on the vehicle, an L298N dual H-bridge for the four drive motors, servos on the arm joints, joystick modules, 18650 cells, and a 3D printer for the gripper.</p>
+      <h2 id="the-arm-and-mobile-base" tabindex="-1">The arm and mobile base</h2>
+      <p>We started with a commercial 4-axis desktop arm and built the 4WD platform that carried it. An Arduino Uno read the handheld joysticks. An Arduino Mega on the vehicle controlled the arm servos and sent motor commands through an L298N dual H-bridge. We powered the system with 18650 cells.</p>
     </section>
     <section class="blk">
-      <h2>What the goal was</h2>
-      <p>The brief was to build and operate the integrated system. No target was set for positional accuracy, range, payload or response time, so there is no threshold for the outcome below to be read against.</p>
+      <h2 id="testing-one-subsystem-at-a-time" tabindex="-1">Testing one subsystem at a time</h2>
+      <p>We started by moving the servos with potentiometers, added joystick control, then tested the wireless link before mounting the arm. Checking each stage on its own gave us a working reference during integration.</p>
     </section>
     <section class="blk">
-      <h2>What the team did</h2>
-      <p>The build ran as an eight-stage sequence, and each subsystem was made to work before it was integrated into the next one: servos driven from potentiometers before joystick control, joystick control before the wireless link, and the wireless link proven before the arm was mounted on the platform. That ordering is the reason faults stayed findable.</p>
-      <p>The wireless layer was chosen rather than defaulted into. NRF24L01 2.4 GHz modules were selected over an ESP-01 Wi-Fi module and an HC-06 Bluetooth module, on range and Arduino compatibility.</p>
-      <p>The gripper was designed and 3D-printed by the team because nothing off the shelf fitted the arm's end effector.</p>
-      <p>I contributed to the Arduino control software in C++, to system integration and troubleshooting, and to the technical report. Which subsystem belonged to which of the four of us was never written down at the time, so nothing here is attributed to one person.</p>
+      <h2 id="radio-and-gripper-decisions" tabindex="-1">Radio and gripper decisions</h2>
+      <p>We chose NRF24L01 modules at 2.4 GHz after considering ESP-01 Wi-Fi and HC-06 Bluetooth. Range and Arduino compatibility drove the choice.</p>
+      <p>We designed and 3D-printed a gripper to fit the end of the commercial arm.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/manipulator__mobile_platform_wiring_l298n-773.webp" srcset="assets/images/manipulator__mobile_platform_wiring_l298n-640.webp 640w, assets/images/manipulator__mobile_platform_wiring_l298n-773.webp 773w" sizes="(max-width: 880px) 100vw, 487px" width="773" height="606" loading="lazy" decoding="async" alt="The 4WD platform mid-build with motors wired to the L298N driver">
-        <figcaption><span class="fig">FIG 02</span><span>The platform mid-build: four DC gear motors wired to the L298N dual H-bridge, with the Arduino Mega and power distribution laid out on the chassis deck.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 02</span><span>Four DC gear motors connected to the L298N, with the Arduino Mega and power wiring on the chassis.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/manipulator__remote_control_protoboard-692.webp" srcset="assets/images/manipulator__remote_control_protoboard-640.webp 640w, assets/images/manipulator__remote_control_protoboard-692.webp 692w" sizes="(max-width: 880px) 100vw, 487px" width="692" height="817" loading="lazy" decoding="async" alt="Handheld transmitter assembled on protoboard">
-        <figcaption><span class="fig">FIG 03</span><span>The handheld transmitter on protoboard: two joystick modules and an NRF24L01 with its external antenna, driven by an Arduino Uno.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 03</span><span>The handheld controller, with two joysticks and an NRF24L01 radio connected to an Arduino Uno.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>What went wrong, and the fix</h2>
-      <p>The defining problem on this project was electrical, not mechanical. With the motors running, current draw pulled the supply voltage down far enough that the Arduino behaved unpredictably and reset. A robot that reboots when it accelerates looks like a control fault, and chasing it as one would have cost us the semester.</p>
-      <p>We traced it to the motors and the logic sharing a single supply, and split the power domains with a second battery, so motor transients no longer reach the microcontroller. The system ran reliably afterwards. FIG 05 is the receiver-side schematic and the two separate batteries in it are the fix.</p>
+      <h2 id="why-the-arduino-reset" tabindex="-1">Why the Arduino reset</h2>
+      <p>The drive motors and the Arduino shared a supply. When the motors drew current, the supply voltage dipped enough to reset the controller.</p>
+      <p>We separated the motor and logic supplies with a second battery. The resets stopped after the change. The two supplies are visible in the receiver schematic.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/manipulator__3d_printed_gripper-552.webp" srcset="assets/images/manipulator__3d_printed_gripper-552.webp 552w" sizes="(max-width: 880px) 100vw, 487px" width="552" height="668" loading="lazy" decoding="async" alt="The 3D-printed gripper with its servo mounted">
-        <figcaption><span class="fig">FIG 04</span><span>The custom gripper with its servo mounted, printed by the team because no off-the-shelf part fitted the arm's end effector.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 04</span><span>Our printed gripper with its servo mounted.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/manipulator__receiver_circuit_diagram-1100.webp" srcset="assets/images/manipulator__receiver_circuit_diagram-640.webp 640w, assets/images/manipulator__receiver_circuit_diagram-960.webp 960w, assets/images/manipulator__receiver_circuit_diagram-1100.webp 1100w" sizes="(max-width: 880px) 100vw, 487px" width="1100" height="1030" loading="lazy" decoding="async" alt="Receiver-side schematic showing two separate batteries">
-        <figcaption><span class="fig">FIG 05</span><span>Receiver side on the vehicle: Arduino Mega, the radio module, the L298N, four DC motors, the arm servos, and the two separate batteries that ended the resets.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 05</span><span>Receiver wiring for the Arduino Mega, radio, L298N, drive motors and servos. The diagram shows the separate motor and logic supplies.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
-      <h2>What the result was</h2>
-      <p>The integrated system worked end to end: an operator drove the platform and the arm from a handheld controller over the 2.4 GHz link, and the gripper picked things up.</p>
-      <p>It was never characterised in numbers. The report contains an experimental chapter describing a method for positional accuracy, repeatability and response time, but reports no values for any of them. The one chapter carrying numbers is the power budget, and its figures contradict each other, so nothing from it is published here.</p>
+      <h2 id="the-integrated-demonstration" tabindex="-1">The integrated demonstration</h2>
+      <p>An operator drove the base and moved the arm from the handheld controller over the 2.4 GHz link. The gripper picked up objects during the demonstration.</p>
     </section>
     <section class="blk">
-      <h2>What was not overcome</h2>
-      <p>Accuracy and latency, the two numbers a robotics reader would want first, were never produced, and the hardware is no longer available to go back and measure them.</p>
-      <p>The report also names a wireless standard for the link that the radio module does not implement. That claim is wrong and is not repeated here.</p>
+      <h2 id="what-the-report-records" tabindex="-1">What the report records</h2>
+      <p>The report describes how to test positioning accuracy, repeatability and response time, but gives no measurements for them. The power-budget entries conflict and the hardware is no longer available to check them.</p>
     </section>
     <section class="blk">
-      <h2>Scope and limitations</h2>
+      <h2 id="limits-of-the-demonstration" tabindex="-1">Limits of the demonstration</h2>
       <ul class="limits">
-        <li><b>No measured accuracy, latency or power figure is published.</b> The system worked; it was never characterised in a way that produced usable numbers.</li>
-        <li>Four-person team with no documented task split. Everything is described as team work.</li>
-        <li>The 4-axis arm was a commercial unit. The team integrated it, it did not design it.</li>
-        <li>Open-loop operator control throughout. No autonomy, no sensing and no feedback control.</li>
-        <li>2023 work, and the oldest project on this site by three years.</li>
+        <li>No measured accuracy, latency or power figure is published.</li>
+        <li>The four-person team integrated the arm as a commercial unit.</li>
+        <li>Operator control was open-loop, with no autonomous operation or sensor feedback.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
-      <a href="eco-driving-energy.html">&larr; V2V-Inspired Eco-Driving Energy Analysis</a>
+      <a href="eco-driving-energy.html">&larr; V2V-Inspired Eco-Driving</a>
       <a href="index.html#work">All work &rarr;</a>
     </nav>
   </div>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+</div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>

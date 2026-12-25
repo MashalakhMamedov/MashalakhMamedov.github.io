@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://mashalakhmamedov.github.io/sitemap.xml

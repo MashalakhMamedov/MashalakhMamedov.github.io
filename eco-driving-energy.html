@@ -1,101 +1,80 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eco-Driving Energy Analysis: MATLAB and Simulink Road-Load Model · Mashalakh Mamedov</title>
-<meta name="description" content="Case study: longitudinal road-load modelling in MATLAB and Simulink quantifying a 9.7 % traction-energy saving from an anticipating eco-driving speed profile, and the derivative mismatch that had to be resolved before the two implementations agreed.">
-<meta name="author" content="Mashalakh Mamedov">
-<meta name="google-site-verification" content="W-Y71ul96LOj-eBEKb1GOZ6LM0tuA-P7PGZmfWH5ZF4">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101A23">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2V-Inspired Eco-Driving Energy in MATLAB and Simulink · Mashalakh Mamedov</title><meta name="description" content="I compared the traction energy of two simulated urban speed profiles and investigated why MATLAB and Simulink gave different answers for the same trace.">
 <link rel="canonical" href="https://mashalakhmamedov.github.io/eco-driving-energy.html">
-
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Mashalakh Mamedov">
-<meta property="og:title" content="Eco-Driving Energy Analysis: MATLAB and Simulink Road-Load Model · Mashalakh Mamedov">
-<meta property="og:description" content="Case study: longitudinal road-load modelling in MATLAB and Simulink quantifying a 9.7 % traction-energy saving from an anticipating eco-driving speed profile, and the derivative mismatch that had to be resolved before the two implementations agreed.">
-<meta property="og:url" content="https://mashalakhmamedov.github.io/eco-driving-energy.html">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/ecodriving__simulink_road_load_model-851.webp">
-<meta property="og:image:width" content="851">
-<meta property="og:image:height" content="421">
-<meta property="og:image:alt" content="V2V-Inspired Eco-Driving Energy Analysis: Automotive · Energy modelling">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Eco-Driving Energy Analysis: MATLAB and Simulink Road-Load Model · Mashalakh Mamedov">
-<meta name="twitter:description" content="Case study: longitudinal road-load modelling in MATLAB and Simulink quantifying a 9.7 % traction-energy saving from an anticipating eco-driving speed profile, and the derivative mismatch that had to be resolved before the two implementations agreed.">
-<meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/ecodriving__simulink_road_load_model-851.webp">
-<meta name="twitter:image:alt" content="V2V-Inspired Eco-Driving Energy Analysis: Automotive · Energy modelling">
+<meta property="og:title" content="V2V-Inspired Eco-Driving Energy in MATLAB and Simulink · Mashalakh Mamedov"><meta property="og:description" content="I compared the traction energy of two simulated urban speed profiles and investigated why MATLAB and Simulink gave different answers for the same trace.">
+<meta property="og:url" content="https://mashalakhmamedov.github.io/eco-driving-energy.html"><meta property="og:image" content="https://mashalakhmamedov.github.io/assets/images/ecodriving__simulink_road_load_model-851.webp">
+<meta property="og:image:width" content="851"><meta property="og:image:height" content="421"><meta property="og:image:alt" content="V2V-Inspired Eco-Driving Energy in MATLAB and Simulink · Mashalakh Mamedov">
+<meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mashalakhmamedov.github.io/assets/images/ecodriving__simulink_road_load_model-851.webp">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="styles/site.css">
-</head>
-<body>
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+</head><body class="case eco">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header>
-  <div class="wrap hd">
-    <a class="brand" href="index.html"><span aria-hidden="true">&#9670;</span>Mashalakh Mamedov</a>
-    <button class="navtoggle" type="button" id="navtoggle" aria-expanded="false" aria-controls="primary-nav">
-      <span class="navtoggle__bars" aria-hidden="true"></span>
-      <span class="u-visually-hidden">Menu</span>
-    </button>
-    <nav id="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#skills">Skills</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<div class="view" id="v-eco">
-<main class="wrap" id="main">
-
-  <a class="back" href="index.html#work">&larr; All work</a>
-
-  <div class="phead">
-    <p class="pk">04 · Automotive · Energy modelling</p>
-    <h1>V2V-Inspired Eco-Driving Energy Analysis</h1>
-    <p class="lede">Answer one question with numbers: can an anticipating speed profile measurably reduce a vehicle's traction energy on the same urban route? V2V here is an advisory assumption, not a radio link.</p>
-    <dl class="meta">
-      <div><dt>Course</dt><dd>MSc Powertrain Technologies for Future Mobility</dd></div>
-      <div><dt>Date</dt><dd>2026</dd></div>
-      <div><dt>Team</dt><dd>Two-person. I owned the MATLAB/Simulink vehicle model</dd></div>
-      <div><dt>Nature</dt><dd>Simulation only</dd></div>
-    </dl>
+ <header id="top"><div class="frame bar">
+ <a href="index.html" class="brand" aria-label="Mashalakh Mamedov, engineering home"><img width="62" height="32" src="assets/mm.svg" alt=""><span>Mashalakh<br>Mamedov</span></a>
+ <button class="menu" hidden aria-controls="primary-nav" id="navtoggle" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+ <nav id="primary-nav" aria-label="Main">
+ <a href="index.html#work">Projects</a>
+ <a href="index.html#about">About</a><a href="#contact">Contact</a>
+ <a class="alternate" href="customer-support.html">Customer support <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ </nav></div></header><main id="main"><div id="v-eco"><div class="case-hero eco">
+    <div class="frame">
+      <a class="back" href="index.html#work">← All projects</a>
+      <div class="case-grid">
+        <div class="phead">
+          <p class="pk">04 · Automotive · Energy modelling</p>
+          <h1>V2V-Inspired Eco-Driving</h1>
+          <p class="lede">I compared the energy needed to follow two speed traces on the same urban route. The gentler trace used less traction energy and took longer to complete the run.</p>
+        </div>
+        <div class="case-art"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="2.2"><path d="M-35 72 C145 87,146 355,276 188S414 13,570 170" /><path d="M-35 94 C145 110,146 357,276 205S414 42,570 193" /><path d="M-35 116 C145 133,146 359,276 222S414 71,570 216" class="accent" stroke-width="6"/><path d="M-35 138 C145 156,146 361,276 239S414 100,570 239" /><path d="M-35 160 C145 179,146 363,276 256S414 129,570 262" stroke-dasharray="10 10"/><path d="M-35 182 C145 202,146 365,276 273S414 158,570 285" /><g class="accent"><circle cx="276" cy="222" r="10"/><circle cx="276" cy="222" r="4" fill="currentColor" stroke="none"/><circle cx="79" cy="167" r="10"/></g> </g></svg></div>
+      </div>
+      <dl class="meta">
+        <div><dt>Course</dt><dd>MSc Powertrain Technologies for Future Mobility</dd></div>
+        <div><dt>Date</dt><dd>2026</dd></div>
+        <div><dt>Team</dt><dd>Two people. I built the vehicle model.</dd></div>
+        <div><dt>Nature</dt><dd>Simulation only</dd></div>
+      </dl>
+      <details class="contents">
+    <summary>Jump to a section</summary>
+    <nav aria-label="Case study contents"><a href="#from-traffic-data-to-a-vehicle-model">From traffic data to a vehicle model</a>
+<a href="#vehicle-assumptions">Vehicle assumptions</a>
+<a href="#energy-per-distance">Energy per distance</a>
+<a href="#why-matlab-and-simulink-differed">Why MATLAB and Simulink differed</a>
+<a href="#the-car-kept-rolling">The car kept rolling</a>
+<a href="#limits-of-the-study">Limits of the study</a></nav>
+  </details>
+    </div>
   </div>
 
   <div class="pbody">
     <section class="blk">
       <figure class="hfig"><img src="assets/images/ecodriving__simulink_road_load_model-851.webp" srcset="assets/images/ecodriving__simulink_road_load_model-640.webp 640w, assets/images/ecodriving__simulink_road_load_model-851.webp 851w" sizes="(max-width: 1060px) 100vw, 1004px" width="851" height="421" loading="eager" decoding="async" alt="Simulink vehicle energy model">
-        <figcaption><span class="fig">FIG 01</span><span>The Simulink vehicle model I built. Speed and acceleration in, mass, rolling and aerodynamic terms summed into road-load force, multiplied by speed for power, clipped to positive so braking is not counted as fuel, then integrated to energy out.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 01</span><span>My Simulink model adds the inertial, rolling and aerodynamic force terms. It multiplies force by speed and integrates the positive part of the resulting power.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <div class="callout"><p class="lab">Headline result</p>
-        <p>Baseline traction energy <span class="mono reading">881.5 kJ</span> against <span class="mono reading">795.6 kJ</span> for the eco profile. A <span class="mono reading">9.7 %</span> saving over a 1.29 km route, at the cost of about 5 % more trip time.</p></div>
+      <div class="callout"><p class="lab">Energy and trip time</p>
+        <p>The eco profile used 795.6 kJ of traction energy against 881.5 kJ for the baseline, a 9.7 % reduction over roughly 1.29 km. The eco trip took about 5 % longer.</p></div>
     </section>
     <section class="blk">
-      <h2>What the project was given</h2>
-      <p>The input to my side of the project was two speed profiles exported from my teammate's SUMO traffic scenario on an OpenStreetMap-imported urban route: a reactive baseline and a gentler anticipating profile. The interface between the two workstreams was one CSV with a fixed two-column contract, time in seconds and speed in metres per second, at 1 s steps. That file is the only thing that crossed between us.</p>
-      <p>The vehicle is a 1300 kg car with a 0.30 drag coefficient, 2.2 m² frontal area, 0.012 rolling resistance and a constant 0.25 engine efficiency, on a flat road. Where that parameter set came from is not recorded anywhere in the project files, so I cannot say whether the course supplied it or we chose it.</p>
+      <h2 id="from-traffic-data-to-a-vehicle-model" tabindex="-1">From traffic data to a vehicle model</h2>
+      <p>My teammate built the SUMO scenario on an urban route imported from OpenStreetMap. I worked from the baseline and eco speed traces he exported, with time in seconds and speed in metres per second at 1 s intervals.</p>
     </section>
     <section class="blk">
-      <h2>What the goal was</h2>
-      <p>One question, answered with numbers: does an anticipating speed profile measurably reduce traction energy on the same urban route? No threshold was set for what would count as meaningful, so the result is reported as a measured difference.</p>
+      <h2 id="vehicle-assumptions" tabindex="-1">Vehicle assumptions</h2>
+      <p>I modelled a 1300 kg car on a flat road, with a drag coefficient of 0.30, frontal area of 2.2 m², rolling resistance coefficient of 0.012 and constant engine efficiency of 0.25. The project files leave the source of those parameters unspecified.</p>
     </section>
     <section class="blk">
-      <h2>What I did</h2>
-      <p>The MATLAB and Simulink vehicle-modelling workstream: the longitudinal road-load model, the energy-to-fuel conversion and per-100 km normalisation, the parallel Simulink block implementation, the reconciliation between script and block model, and the comparison script and results plots.</p>
-      <p><b>My teammate built the SUMO microscopic traffic scenario</b> and exported the two ego speed profiles. The two workstreams met at a single interface: his speed profiles, my energy model.</p>
-      <p>Fuel equivalent falls from 8.47 to 7.62 L/100 km. Mean absolute acceleration falls from 1.05 to <span class="mono reading">0.88 m/s²</span>, a reduction of about 16 %. Because the two runs differ slightly in distance (0.3 %) and time (5 %), the saving is reported per kilometre rather than as a raw total.</p>
+      <h2 id="energy-per-distance" tabindex="-1">Energy per distance</h2>
+      <p>I built the road-load model in MATLAB and implemented the same calculation in Simulink. Since the trace distances differed by 0.3 %, I also compared fuel equivalent per unit distance. It fell from 8.47 to 7.62 L/100 km.</p>
+      <p>Mean absolute acceleration fell from 1.05 to 0.88 m/s², about 16 %. The conversion from traction energy to fuel equivalent uses the assumed engine efficiency.</p>
     </section>
     <section class="blk">
       <div class="codewrap">
         <div class="codehd"><b>SOURCE</b><span>run_energy.m · MATLAB</span></div>
-<pre><span class="c">% ---- VEHICLE PARAMETERS ----</span>
+<pre tabindex="0" role="region" aria-label="SOURCE"><span class="c">% ---- VEHICLE PARAMETERS ----</span>
 m   = 1300;      <span class="c">% kg     car mass</span>
 Cd  = 0.30;      <span class="c">% -      drag coefficient</span>
 A   = 2.2;       <span class="c">% m^2    frontal area</span>
@@ -116,61 +95,46 @@ L_per_100km = fuel_L / dist_km * 100;</pre>
       </div>
     </section>
     <section class="blk">
-      <h2>What went wrong, and the fix</h2>
-      <p>The Simulink model and the MATLAB script gave different answers for the same speed profile, and the cause turned out to be numerical rather than physical. <span class="mono">gradient(v,t)</span> uses a central difference, while the Simulink Derivative block takes the one-sided slope of the linear interpolation. On a jittery 1 Hz speed trace with large second-to-second slope changes, those two definitions of acceleration diverge substantially. The integration methods differed as well.</p>
-      <p>The size of that disagreement before the fix was never written down, so I cannot quote it.</p>
-      <p>I bypassed the Derivative block entirely, pre-computed acceleration in MATLAB and fed it to the model as a second <span class="mono">From Workspace</span> input, then switched the solver to fixed-step <span class="mono">ode2</span> at a 1 s step, which applies the trapezoidal rule exactly at the data points and so matches <span class="mono">cumtrapz</span>. Both scenarios then came out at 0.0 % discrepancy.</p>
-      <p>The trade-off is in what that number can be used for. The two implementations are now aligned rather than independently derived, so it is a consistency check that both solve the same equation, and nothing more.</p>
+      <h2 id="why-matlab-and-simulink-differed" tabindex="-1">Why MATLAB and Simulink differed</h2>
+      <p>On the same speed trace, the script and block model initially gave different energy totals. MATLAB’s <span class="mono">gradient(v,t)</span> uses a central difference within the trace. The Simulink Derivative block takes the slope of the interpolated trace, which changes at each 1 Hz sample. The integration methods differed too.</p>
+      <p>I fed acceleration from MATLAB into a second <span class="mono">From Workspace</span> block and set Simulink to fixed-step <span class="mono">ode2</span> at 1 s to match the trapezoidal integration in <span class="mono">cumtrapz</span>. Both scenarios then showed a 0.0 % discrepancy in the reported results. That was a consistency check with shared acceleration and integration methods. The initial gap was unrecorded.</p>
     </section>
     <section class="blk">
       <div class="two">
         <figure class="hfig"><img src="assets/images/ecodriving__speed_profile_baseline_vs_eco-913.webp" srcset="assets/images/ecodriving__speed_profile_baseline_vs_eco-640.webp 640w, assets/images/ecodriving__speed_profile_baseline_vs_eco-913.webp 913w" sizes="(max-width: 880px) 100vw, 487px" width="913" height="592" loading="lazy" decoding="async" alt="Baseline against eco speed profile">
-        <figcaption><span class="fig">FIG 02</span><span>Baseline against eco speed profile over the same 1.29 km urban route.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 02</span><span>Speed traces for the baseline and eco runs on the same roughly 1.29 km route.</span></figcaption></figure>
         <figure class="hfig"><img src="assets/images/ecodriving__energy_comparison_9p7pct_saving-944.webp" srcset="assets/images/ecodriving__energy_comparison_9p7pct_saving-640.webp 640w, assets/images/ecodriving__energy_comparison_9p7pct_saving-944.webp 944w" sizes="(max-width: 880px) 100vw, 487px" width="944" height="583" loading="lazy" decoding="async" alt="Traction energy comparison showing the 9.7 percent saving">
-        <figcaption><span class="fig">FIG 03</span><span>Traction energy for the two profiles, 881.5 kJ against 795.6 kJ. The 9.7 % saving in one bar chart.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 03</span><span>Total simulated traction energy from each speed trace.</span></figcaption></figure>
       </div>
     </section>
     <section class="blk">
       <figure class="hfig"><img src="assets/images/ecodriving__cumulative_traction_energy-966.webp" srcset="assets/images/ecodriving__cumulative_traction_energy-640.webp 640w, assets/images/ecodriving__cumulative_traction_energy-960.webp 960w, assets/images/ecodriving__cumulative_traction_energy-966.webp 966w" sizes="(max-width: 1060px) 100vw, 1004px" width="966" height="603" loading="lazy" decoding="async" alt="Cumulative traction energy over the route for both profiles">
-        <figcaption><span class="fig">FIG 04</span><span>Cumulative traction energy along the route. The gap opens at the acceleration events, which is where an anticipating profile does its work.</span></figcaption></figure>
+        <figcaption><span class="fig">FIG 04</span><span>Cumulative traction energy along the route. The gap widens during acceleration.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <h2>What was not overcome</h2>
-      <p>The route never produces a full stop. The vehicle slows to about 4 m/s and keeps rolling, so this is congestion oscillation rather than stop-and-go traffic, and the saving does not carry over to an urban cycle with standing starts.</p>
-      <p>The sample is one short route, one ego vehicle and a window of roughly two minutes. Nothing here establishes that the effect holds at other speeds, on gradients, or at other traffic densities, and no attempt was made to test that.</p>
+      <h2 id="the-car-kept-rolling" tabindex="-1">The car kept rolling</h2>
+      <p>The traces cover one vehicle on one short route over roughly two minutes. Speed fell to about 4 m/s at its lowest. A route with full stops, gradients or a different traffic density would need its own run.</p>
     </section>
     <section class="blk">
-      <h2>Scope and limitations</h2>
+      <h2 id="limits-of-the-study" tabindex="-1">Limits of the study</h2>
       <ul class="limits">
-        <li>V2V is an assumption, not an implementation. No radio link, no protocol, no communication model.</li>
-        <li>The 0.0 % difference between script and Simulink is a <b>consistency check</b> after aligning both implementations, not independent validation.</li>
-        <li>Simulink, not Simscape. A block-diagram implementation of the same equations, not a physical network model.</li>
-        <li>Constant average engine efficiency, a flat road, no engine map and no gearbox model.</li>
-        <li>Simulation only. No vehicle, no dynamometer, no measured fuel.</li>
-        <li>The SUMO traffic scenario is my teammate's workstream and is not claimed as my tool.</li>
+        <li>V2V is an assumption behind the anticipatory speed profile. The model covers the vehicle’s response to the trace.</li>
+        <li>I used standard Simulink blocks for the road-load equations. The model contains no Simscape components.</li>
+        <li>Simulation only, with constant engine efficiency and a flat road. Fuel equivalent comes from the model, which omits engine and gearbox maps.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
-      <a href="robolatte-ur5e.html">&larr; RoboLatte, UR5e Dynamic Simulation</a>
-      <a href="mobile-manipulator.html">Next: Remotely Controlled Robotic Manipulator &rarr;</a>
+      <a href="robolatte-ur5e.html">&larr; RoboLatte UR5e Simulation</a>
+      <a href="mobile-manipulator.html">Next · Remotely Controlled Robotic Manipulator &rarr;</a>
     </nav>
   </div>
-
-</main>
-
-<footer class="wrap">
-  <div>Mashalakh Mamedov · Rome, Italy</div>
-  <div class="footlinks">
-    <a class="lnk" href="mailto:mashalakh.mamedov1@gmail.com">Email</a>
-    <a class="lnk" href="https://www.linkedin.com/in/mashalakh/" rel="me noopener">LinkedIn</a>
-    <a class="lnk" href="https://github.com/MashalakhMamedov" rel="me noopener">GitHub</a>
-    <a class="lnk" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>CV (PDF)</a>
-  </div>
-  <p class="footlegal">Segmentation overlays are derived from the Roboflow &quot;Fire and Smoke Segmentation&quot; dataset, used under <a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. All other figures are my own or my project team's output. Last updated 2026-12-18.</p>
-</footer>
-</div>
-
-<script src="scripts/site.js" defer></script>
-</body>
-</html>
+</div></main><footer id="contact"><div class="frame">
+ <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
+ <div class="outro">
+ <div><h2>Work with me</h2>
+ <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+ <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
+ </div></div></footer>
+</body></html>
