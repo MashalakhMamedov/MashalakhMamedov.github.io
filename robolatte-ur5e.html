@@ -10,7 +10,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+<link rel="stylesheet" href="styles/site.css?v=af5f6c7ef1f4"><script defer src="scripts/site.js?v=0c3158856a70"></script>
 </head><body class="case robo">
 <a class="skip-link" href="#main">Skip to content</a>
  <header id="top"><div class="frame bar">
@@ -80,12 +80,12 @@
     </section>
     <section class="blk">
       <h2 id="what-the-torque-samples-can-show" tabindex="-1">What the torque samples can show</h2>
-      <p>We compared the sign and relative size of joint torques at 1, 4 and 6 s. Inventor gives reaction torques, whose signs depend on the joint reference convention. We looked for broad trends without setting a numerical error tolerance.</p>
+      <p>We compared the sign and relative size of joint torques at 1, 4 and 6 s. The torque signs depend on the joint reference convention. We looked for broad trends without setting a numerical error tolerance.</p>
     </section>
     <section class="blk">
       <h2 id="from-cad-assembly-to-joint-torques" tabindex="-1">From CAD assembly to joint torques</h2>
       <p>I constrained the six revolute joints and drove each with cubic ramps. I used the CAD link masses and inertias, set vertical gravity to −9810 mm/s² and applied the 3 N load.</p>
-      <p>I extracted the driving forces from Inventor’s Output Grapher and divided the values in N·mm by 1,000 to get N·m. My teammate led the MATLAB kinematics, trajectory planning and inverse dynamics. I contributed to that shared work and presented it.</p>
+      <p>I read joint torques from the Driving Force channel in Inventor’s Output Grapher and divided the values in N·mm by 1,000 to get N·m. My teammate led the MATLAB kinematics, trajectory planning and inverse dynamics.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -101,8 +101,8 @@
     </section>
     <section class="blk">
       <h2 id="two-readings-in-the-report" tabindex="-1">Two readings in the report</h2>
-      <p>Both models put more load on the shoulder and elbow than on the wrist. At 4 s the comparison table gives 47.6764 N·m for Joint 2 in MATLAB and 30.4052 N·m in Inventor, about 57 % higher in MATLAB. At Joint 3 the rounded values are 16.58 N·m and 8.93 N·m.</p>
-      <p>The MATLAB screenshot in Figure 4.8 shows 42.7688 N·m for Joint 2 and 15.0340 N·m for Joint 3 at 4 s. The film and the comparison below use section 4.5.2, which reports 47.6764 and 16.5778 N·m and matches the team’s table. We have yet to explain why the screenshot differs.</p>
+      <p>At 4 s the comparison table gives 47.6764 N·m for Joint 2 in MATLAB and 30.4052 N·m in Inventor, about 57 % higher in MATLAB. At Joint 3 the rounded values are 16.58 N·m and 8.93 N·m.</p>
+      <p>Our report gives conflicting MATLAB values at 4 s. Figure 4.8 shows 42.7688 N·m for Joint 2 and 15.0340 N·m for Joint 3. The film and this comparison use the team’s table in section 4.5.2.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -127,14 +127,14 @@
 
     <nav class="nextp" aria-label="Other projects">
       <a href="fire-smoke-segmentation.html">&larr; Fire and Smoke Segmentation</a>
-      <a href="eco-driving-energy.html">Next · V2V-Inspired Eco-Driving &rarr;</a>
+      <a href="eco-driving-energy.html">Next · Eco-driving and traction energy &rarr;</a>
     </nav>
   </div>
 </div></main><footer id="contact"><div class="frame">
  <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
  <div class="outro">
  <div><h2>Work with me</h2>
- <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <p>I’m looking for an internship or thesis placement in power electronics or simulation. I’m based in Rome and can also work remotely from Italy.</p></div>
  <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
  <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
  </div></div></footer>

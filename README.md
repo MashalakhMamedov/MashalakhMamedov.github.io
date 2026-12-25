@@ -1,21 +1,21 @@
-# mashalakhmamedov.github.io
+# Mashalakh Mamedov
 
-The built output of my engineering portfolio, served at https://mashalakhmamedov.github.io
+[Engineering portfolio](https://mashalakhmamedov.github.io/) · [Customer support in English and Turkish](https://mashalakhmamedov.github.io/customer-support.html)
 
-## What is here
+## Engineering
 
-Five case studies from my Mechatronics MSc at the University of Rome Tor Vergata, plus a homepage. They cover a 3 kVA single phase H bridge inverter, fire and smoke semantic segmentation, a UR5e dynamic simulation, a V2V inspired eco driving energy analysis, and a BSc mobile manipulator built in hardware.
+Four projects from my Mechatronics MSc at the University of Rome Tor Vergata and one team build from my BSc in Tbilisi.
 
-Each case study follows the same shape: the problem, what I contributed, the method, the result, what went wrong, what I changed, and the limitations.
+- [3 kVA H-bridge inverter](https://mashalakhmamedov.github.io/h-bridge-inverter.html) · How damping changed voltage distortion under two loads.
+- [Fire and smoke segmentation](https://mashalakhmamedov.github.io/fire-smoke-segmentation.html) · A test image with visible fire and an empty reference mask.
+- [RoboLatte](https://mashalakhmamedov.github.io/robolatte-ur5e.html) · Why the elbow torque estimates from Inventor and MATLAB need another check.
+- [Eco-driving](https://mashalakhmamedov.github.io/eco-driving-energy.html) · The tradeoff between traction energy and trip time in simulation.
+- [Mobile manipulator](https://mashalakhmamedov.github.io/mobile-manipulator.html) · How our team tracked down Arduino resets when the drive motors started.
 
-## How it is built
+## Customer support
 
-The site is generated from a single JSON content file by a small Node build script. No framework, no runtime dependency. This repository holds only the generated output.
+The [writing samples](https://mashalakhmamedov.github.io/customer-support.html#samples) pair each customer reply with a note for the next colleague. The scenarios are fictional.
 
-Two rules govern what gets published. Every number on the site must trace to a named evidence file, and a build check fails if one does not. Team projects state what I did and what my teammate did, separately, so shared work is not presented as solo work.
+## Site files
 
-## What is not here
-
-Project source code, reports, CAD files and datasets are not published. Several contain student identifiers, teammate names and third party material. I am happy to walk through any of them on request.
-
-Segmentation overlays derive from the Roboflow Fire and Smoke Segmentation dataset, used under CC BY 4.0.
+This repository contains the static site and two public CVs. Project reports, datasets and editable models stay private. The segmentation overlays use images from Roboflow’s Fire and Smoke Segmentation dataset under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

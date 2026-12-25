@@ -10,7 +10,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+<link rel="stylesheet" href="styles/site.css?v=af5f6c7ef1f4"><script defer src="scripts/site.js?v=0c3158856a70"></script>
 </head><body class="case man">
 <a class="skip-link" href="#main">Skip to content</a>
  <header id="top"><div class="frame bar">
@@ -44,7 +44,6 @@
 <a href="#radio-and-gripper-decisions">Radio and gripper decisions</a>
 <a href="#why-the-arduino-reset">Why the Arduino reset</a>
 <a href="#the-integrated-demonstration">The integrated demonstration</a>
-<a href="#what-the-report-records">What the report records</a>
 <a href="#limits-of-the-demonstration">Limits of the demonstration</a></nav>
   </details>
     </div>
@@ -57,7 +56,7 @@
     </section>
     <section class="blk">
       <div class="callout"><p class="lab">My contribution</p>
-        <p>I worked on the Arduino C++ control software, integration, troubleshooting and the technical report. The four-person team shared the work and left no individual task record.</p></div>
+        <p>In our four-person team, I helped write the Arduino control code in C++, integrate the arm and drive system, troubleshoot the resets and prepare the report.</p></div>
     </section>
     <section class="blk">
       <h2 id="the-arm-and-mobile-base" tabindex="-1">The arm and mobile base</h2>
@@ -83,7 +82,7 @@
     <section class="blk">
       <h2 id="why-the-arduino-reset" tabindex="-1">Why the Arduino reset</h2>
       <p>The drive motors and the Arduino shared a supply. When the motors drew current, the supply voltage dipped enough to reset the controller.</p>
-      <p>We separated the motor and logic supplies with a second battery. The resets stopped after the change. The two supplies are visible in the receiver schematic.</p>
+      <p>We separated the motor and logic supplies with a second battery. The Arduino reset less often when the motors started. The receiver schematic shows both supplies.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -98,20 +97,16 @@
       <p>An operator drove the base and moved the arm from the handheld controller over the 2.4 GHz link. The gripper picked up objects during the demonstration.</p>
     </section>
     <section class="blk">
-      <h2 id="what-the-report-records" tabindex="-1">What the report records</h2>
-      <p>The report describes how to test positioning accuracy, repeatability and response time, but gives no measurements for them. The power-budget entries conflict and the hardware is no longer available to check them.</p>
-    </section>
-    <section class="blk">
       <h2 id="limits-of-the-demonstration" tabindex="-1">Limits of the demonstration</h2>
       <ul class="limits">
-        <li>No measured accuracy, latency or power figure is published.</li>
+        <li>No measured accuracy, latency or power figure is published. The report lacks timing and positioning data and gives conflicting power estimates.</li>
         <li>The four-person team integrated the arm as a commercial unit.</li>
         <li>Operator control was open-loop, with no autonomous operation or sensor feedback.</li>
       </ul>
     </section>
 
     <nav class="nextp" aria-label="Other projects">
-      <a href="eco-driving-energy.html">&larr; V2V-Inspired Eco-Driving</a>
+      <a href="eco-driving-energy.html">&larr; Eco-driving and traction energy</a>
       <a href="index.html#work">All work &rarr;</a>
     </nav>
   </div>
@@ -119,7 +114,7 @@
  <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
  <div class="outro">
  <div><h2>Work with me</h2>
- <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <p>I’m looking for an internship or thesis placement in power electronics or simulation. I’m based in Rome and can also work remotely from Italy.</p></div>
  <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
  <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
  </div></div></footer>

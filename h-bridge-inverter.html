@@ -10,7 +10,7 @@
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles/site.css"><script defer src="scripts/site.js"></script>
+<link rel="stylesheet" href="styles/site.css?v=af5f6c7ef1f4"><script defer src="scripts/site.js?v=0c3158856a70"></script>
 </head><body class="case inv">
 <a class="skip-link" href="#main">Skip to content</a>
  <header id="top"><div class="frame bar">
@@ -27,7 +27,7 @@
         <div class="phead">
           <p class="pk">01 · Power electronics</p>
           <h1>3 kVA Single-Phase H-Bridge Inverter</h1>
-          <p class="lede">In Simulink, the output voltage rang when I connected an inductive load. A resistor reduced the ringing but increased distortion under resistive load.</p>
+          <p class="lede">I simulated a 3 kVA inverter in Simulink. Adding a 5 Ω resistor cut voltage distortion from 3.64 % to 2.33 % under inductive load. Under resistive load it rose from 0.72 % to 1.64 %.</p>
         </div>
         <div class="case-art"><svg aria-hidden="true" class="diagram" viewBox="0 0 510 320" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><g stroke-width="3">
 <path d="M75 76H214 M342 76H460V250H75V190 M75 136V76 M376 76V117l-9 6 18 11-18 11 18 11-9 6v26m-19 0h38m-38 9h38m-19 0v53 M460 139h-11v53h22v-53h-11"/>
@@ -51,7 +51,7 @@
 <a href="#case-a-at-rated-resistive-load">Case A at rated resistive load</a>
 <a href="#case-b-and-the-ringing-voltage">Case B and the ringing voltage</a>
 <a href="#case-c-and-the-voltage-rise">Case C and the voltage rise</a>
-<a href="#five-simulated-load-cases">Five simulated load cases</a>
+<a href="#steady-state-results">Steady-state results</a>
 <a href="#cases-d-and-e-under-a-step-input">Cases D and E under a step input</a>
 <a href="#shared-model-parameters">Shared model parameters</a>
 <a href="#limits-of-the-study">Limits of the study</a></nav>
@@ -113,7 +113,7 @@
         <figcaption><span class="fig">FIG 06</span><span>At 0.5 leading power factor, the current leads by about 60 degrees. The fundamental reaches 352.8 V peak with 1.22 % THD.</span></figcaption></figure>
     </section>
     <section class="blk">
-      <h2 id="five-simulated-load-cases" tabindex="-1">Five simulated load cases</h2>
+      <h2 id="steady-state-results" tabindex="-1">Steady-state results</h2>
       <div class="tablewrap" tabindex="0" role="region" aria-label="Inverter results by load case">
         <table class="dtable">
           <caption class="u-visually-hidden">Inverter results by load case</caption>
@@ -126,17 +126,15 @@
             <tr><th scope="row">A</th><td>R = 17.633 Ω, unity</td><td class="reading">324.4 V</td><td class="reading">229.4 V</td><td class="reading">1.64 %</td></tr>
             <tr><th scope="row">B</th><td>R = 8.82 Ω, L = 48.6 mH, 0.5 lagging</td><td class="reading">301.9 V</td><td class="reading">213.5 V</td><td class="reading">2.33 %</td></tr>
             <tr><th scope="row">C</th><td>R = 8.82 Ω, C = 208 µF, 0.5 leading</td><td class="reading">352.8 V</td><td class="reading">249.5 V</td><td class="reading">1.22 %</td></tr>
-            <tr><th scope="row">D</th><td>R = 1 MΩ, no-load step</td><td class="reading">≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
-            <tr><th scope="row">E</th><td>R = 17.633 Ω, full-load step</td><td class="reading">≈ 325 to 330 V</td><td>not measured</td><td>not applicable</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote">I read Cases D and E in the time domain. The THD values come from the steady-state cases.</p>
+      <p class="tnote">I checked the two step tests separately in the time domain.</p>
     </section>
     <section class="blk">
       <h2 id="cases-d-and-e-under-a-step-input" tabindex="-1">Cases D and E under a step input</h2>
       <p>At 20 ms I stepped the modulation amplitude from zero to nominal. A 1 MΩ resistance represented the open output in Case D and drew about 0.23 mA. Case E used the full resistive load.</p>
-      <p>Both outputs settled near 325 to 330 V peak. At full load the current stayed in phase and reached roughly 18 to 19 A peak. I expected more overshoot at no load, but the 5 Ω resistor damped the LC filter in both runs.</p>
+      <p>Both outputs settled near 325 to 330 V peak. At full load the current stayed in phase and reached roughly 18 to 19 A peak. Both runs used the damped filter.</p>
     </section>
     <section class="blk">
       <div class="two">
@@ -185,7 +183,7 @@ tend = 10/fm;                       <span class="c">% 0.2 s, 10 fundamental peri
       <h2 id="limits-of-the-study" tabindex="-1">Limits of the study</h2>
       <ul class="limits">
         <li>Simulation only. I modelled the IGBT/diode bridge and compared waveforms and FFTs in Simulink.</li>
-        <li>No efficiency or thermal figure is published. I selected an IGBT class and checked device feasibility analytically. The original calculations used incorrect switching energies and omitted loss terms.</li>
+        <li>No efficiency or thermal figure is published. My original calculation used incorrect switching energies and omitted some losses.</li>
         <li>Open-loop control with a fixed modulation index. The steady-state voltage varied with the load.</li>
         <li>The device models omit dead time, detailed gate drive and EMI.</li>
       </ul>
@@ -200,7 +198,7 @@ tend = 10/fm;                       <span class="c">% 0.2 s, 10 fundamental peri
  <div class="marker"><span>Contact</span><a href="#top">Back to top ↑</a></div>
  <div class="outro">
  <div><h2>Work with me</h2>
- <p>I’m looking for an engineering internship, thesis placement or role in Rome or remotely from Italy.</p></div>
+ <p>I’m looking for an internship or thesis placement in power electronics or simulation. I’m based in Rome and can also work remotely from Italy.</p></div>
  <div class="address"><a class="textlink" href="mailto:mashalakh.mamedov1@gmail.com">mashalakh.mamedov1@gmail.com <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
  <div><a href="https://www.linkedin.com/in/mashalakh/">LinkedIn <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a href="https://github.com/MashalakhMamedov">GitHub <svg class="arrow up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="cv" href="assets/files/Mashalakh_Mamedov_CV.pdf" download>Engineering CV <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div></div>
  </div></div></footer>
